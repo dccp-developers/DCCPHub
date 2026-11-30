@@ -260,10 +260,10 @@ jobs:
           RELEASE_TAG: ${{ needs.check-upstream.outputs.release_tag }}
           UPSTREAM_REF: ${{ needs.check-upstream.outputs.upstream_ref }}
         run: |
-          shopt -s nullglob
-          FILES=(artifacts/*.apk artifacts/*.aab)
+          mapfile -t FILES < <(find artifacts -type f \( -name '*.apk' -o -name '*.aab' \) | sort)
           if [ ${#FILES[@]} -eq 0 ]; then
             echo "No APK or AAB artifacts found." >&2
+            find artifacts -maxdepth 4 -type f >&2 || true
             exit 1
           fi
           if gh release view "${RELEASE_TAG}" --repo "${GITHUB_REPOSITORY}" >/dev/null 2>&1; then
