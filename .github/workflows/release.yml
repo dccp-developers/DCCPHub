@@ -1,0 +1,77 @@
+name: Release School Branded App
+
+on:
+  workflow_dispatch:
+    inputs:
+      upstream_ref:
+        description: "KoAkademy Mobile tag or branch to build (e.g. main or v1.4.0)"
+        required: false
+        default: "main"
+        type: string
+      build_format:
+        description: "Android artifact format"
+        required: false
+        default: "both"
+        type: choice
+        options:
+          - both
+          - apk
+          - aab
+      version_name:
+        description: "Optional versionName override (leave blank to use school-brand.properties)"
+        required: false
+        default: ""
+        type: string
+      version_code:
+        description: "Optional versionCode override (leave blank to use school-brand.properties)"
+        required: false
+        default: ""
+        type: string
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build:
+    # Builds your branded APK/AAB cleanly from upstream KoAkademy Mobile with zero merge conflicts.
+    uses: koamishin/koakademy-mobile/.github/workflows/build-branded.yml@main
+    with:
+      brand_file: school-brand.properties
+      res_overlay_dir: res-overlay
+      upstream_ref: ${{ inputs.upstream_ref || 'main' }}
+      build_format: ${{ inputs.build_format || 'both' }}
+      version_name: ${{ inputs.version_name || '' }}
+      version_code: ${{ inputs.version_code || '' }}
+    secrets:
+      KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+
+  publish-release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download built Android artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: koakademy-branded-android
+          path: artifacts
+
+      - name: Create GitHub Release with attached APK/AAB
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          shopt -s nullglob
+          FILES=(artifacts/*.apk artifacts/*.aab)
+          if [ ${#FILES[@]} -eq 0 ]; then
+            echo "No APK or AAB artifacts found." >&2
+            exit 1
+          fi
+          gh release create "${GITHUB_REF_NAME}" "${FILES[@]}" \
+            --repo "${GITHUB_REPOSITORY}" \
+            --title "${GITHUB_REF_NAME}" \
+            --generate-notes

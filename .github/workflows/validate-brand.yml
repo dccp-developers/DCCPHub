@@ -1,0 +1,77 @@
+name: Validate White-Label Branding
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate school-brand.properties and res-overlay XML
+        shell: python3 {0}
+        run: |
+          from pathlib import Path
+          import re
+          import sys
+          import xml.etree.ElementTree as ET
+
+          props_path = Path("school-brand.properties")
+          if not props_path.is_file():
+              sys.exit("Missing school-brand.properties at repository root.")
+
+          props: dict[str, str] = {}
+          for raw_line in props_path.read_text(encoding="utf-8").splitlines():
+              line = raw_line.strip()
+              if not line or line.startswith("#") or "=" not in line:
+                  continue
+              key, value = line.split("=", 1)
+              props[key.strip()] = value.strip()
+
+          required = [
+              "brand.applicationId",
+              "brand.appName",
+              "brand.shortCode",
+              "brand.defaultPrimaryHex",
+              "brand.versionCode",
+              "brand.versionName",
+          ]
+          missing = [k for k in required if not props.get(k)]
+          if missing:
+              sys.exit(f"Missing required keys in school-brand.properties: {', '.join(missing)}")
+
+          app_id = props["brand.applicationId"]
+          if not re.fullmatch(r"[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+", app_id):
+              sys.exit(f"Invalid Android applicationId '{app_id}'. Expected reverse-domain format like edu.school.portal.")
+
+          locked_url = props.get("brand.lockedServerUrl", "")
+          if locked_url and not re.match(r"^https?://[A-Za-z0-9.-]+(:\d+)?(/.*)?$", locked_url):
+              sys.exit(f"Invalid brand.lockedServerUrl '{locked_url}'. Must start with https:// or http://.")
+
+          hex_color = props["brand.defaultPrimaryHex"]
+          if not re.fullmatch(r"#[0-9A-Fa-f]{6}", hex_color):
+              sys.exit(f"Invalid brand.defaultPrimaryHex '{hex_color}'. Expected #RRGGBB.")
+
+          try:
+              vc = int(props["brand.versionCode"])
+              if vc < 1:
+                  raise ValueError
+          except ValueError:
+              sys.exit(f"brand.versionCode must be a positive integer, got '{props['brand.versionCode']}'.")
+
+          overlay_dir = props.get("brand.resOverlayDir", "").strip()
+          if overlay_dir:
+              overlay_path = Path(overlay_dir)
+              if not overlay_path.is_dir():
+                  sys.exit(f"brand.resOverlayDir='{overlay_dir}' does not exist.")
+              for xml_file in overlay_path.rglob("*.xml"):
+                  try:
+                      ET.parse(xml_file)
+                  except ET.ParseError as exc:
+                      sys.exit(f"Invalid XML in {xml_file}: {exc}")
+
+          print(f"Validated branding config for {props['brand.appName']} ({app_id}) v{props['brand.versionName']} ({vc}).")

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!--
+        Starter Adaptive Icon Foreground (108x108dp, 66dp circular safe zone).
+        Replace this file with your school crest vector or PNGs in res-overlay/mipmap-*!
+    -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,23 A31,31 0 1,0 54,85 A31,31 0 1,0 54,23 Z"
+        android:strokeWidth="1.8"
+        android:strokeColor="#40FFFFFF" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M54,32 L78,43.5 L54,55 L30,43.5 Z" />
+    <path
+        android:fillColor="#EBFFFFFF"
+        android:pathData="M40,50.5 L54,57.2 L68,50.5 L68,60.5 C68,64.8 61.8,68 54,68 C46.2,68 40,64.8 40,60.5 Z" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M73.5,46 L73.5,60"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:strokeColor="#FDE68A" />
+    <path
+        android:fillColor="#FDE68A"
+        android:pathData="M71,61.5 a2.5,2.5 0 1,0 5,0 a2.5,2.5 0 1,0 -5,0 Z" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M41,74.5 L67,74.5"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round"
+        android:strokeColor="#B3FFFFFF" />
+</vector>

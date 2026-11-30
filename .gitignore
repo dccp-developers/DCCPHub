@@ -1,0 +1,12 @@
+# Never commit release signing keystores or local build outputs
+*.jks
+*.keystore
+*.p12
+*.pem
+*.apk
+*.aab
+*.idsig
+keystore.properties
+local.properties
+.DS_Store
+Thumbs.db
