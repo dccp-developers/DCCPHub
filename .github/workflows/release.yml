@@ -43,6 +43,18 @@ jobs:
       version_name: ${{ inputs.version_name || '' }}
       version_code: ${{ inputs.version_code || '' }}
     secrets:
+      # Optional full .properties override (multiline) and/or individual keys:
+      BRAND_PROPERTIES: ${{ secrets.BRAND_PROPERTIES }}
+      BRAND_APPLICATION_ID: ${{ secrets.BRAND_APPLICATION_ID }}
+      BRAND_APP_NAME: ${{ secrets.BRAND_APP_NAME }}
+      BRAND_SHORT_CODE: ${{ secrets.BRAND_SHORT_CODE }}
+      BRAND_LOCKED_SERVER_URL: ${{ secrets.BRAND_LOCKED_SERVER_URL }}
+      BRAND_PRIMARY_HEX: ${{ secrets.BRAND_PRIMARY_HEX }}
+      BRAND_SUPPORT_EMAIL: ${{ secrets.BRAND_SUPPORT_EMAIL }}
+      BRAND_SUPPORT_PHONE: ${{ secrets.BRAND_SUPPORT_PHONE }}
+      BRAND_VERSION_CODE: ${{ secrets.BRAND_VERSION_CODE }}
+      BRAND_VERSION_NAME: ${{ secrets.BRAND_VERSION_NAME }}
+      BRAND_APP_LINK_HOST: ${{ secrets.BRAND_APP_LINK_HOST }}
       KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
       KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
       KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}

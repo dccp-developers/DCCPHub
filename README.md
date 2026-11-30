@@ -11,19 +11,34 @@ When **[koamishin/koakademy-mobile](https://github.com/koamishin/koakademy-mobil
 ### 1. Create Your School's Repository
 Click **Use this template → Create a new repository** (or **Fork**) on GitHub to copy these configuration files into your institution's GitHub organization.
 
-### 2. Customize [`school-brand.properties`](./school-brand.properties)
-| Property | Description | Example |
-| --- | --- | --- |
-| `brand.applicationId` | Unique reverse-domain Android package ID | `ph.edu.stjude.portal` |
-| `brand.appName` | Permanent app label under the Android home screen icon | `St. Jude Portal` |
-| `brand.shortCode` | 1–4 letter monogram fallback | `SJC` |
-| `brand.lockedServerUrl` | Locks the build exclusively to your KoAkademy server | `https://portal.stjude.edu.ph` |
-| `brand.defaultPrimaryHex` | Default Material 3 seed color (`#RRGGBB`) | `#1B6B4A` |
-| `brand.supportEmail` | Registrar / IT support address | `registrar@stjude.edu.ph` |
-| `brand.supportPhone` | Registrar / IT support phone | `+63284440100` |
-| `brand.versionCode` | Integer Play Store version code (increment every release) | `1` |
-| `brand.versionName` | Human-readable version name | `1.0.0` |
-| `brand.resOverlayDir` | Folder containing custom launcher icons | `res-overlay` |
+### 2. Configure Institution Branding via GitHub Actions Secrets (Recommended)
+Open **Settings → Secrets and variables → Actions** in your repository. Supplying your school's configuration via Secrets keeps URLs, support contacts, and brand settings private even on a public fork.
+
+Add any of the individual secrets below (**Option A**), **or** paste an entire `.properties` block into one multiline `BRAND_PROPERTIES` secret (**Option B**):
+
+| Secret Name | Equivalent `school-brand.properties` Key | Required? | Example |
+| --- | --- | --- | --- |
+| `BRAND_APPLICATION_ID` | `brand.applicationId` | Yes* | `ph.edu.stjude.portal` |
+| `BRAND_APP_NAME` | `brand.appName` | Yes* | `St. Jude Portal` |
+| `BRAND_LOCKED_SERVER_URL` | `brand.lockedServerUrl` | Yes* | `https://portal.stjude.edu.ph` |
+| `BRAND_SHORT_CODE` | `brand.shortCode` | Optional | `SJC` |
+| `BRAND_PRIMARY_HEX` | `brand.defaultPrimaryHex` | Optional | `#1B6B4A` |
+| `BRAND_SUPPORT_EMAIL` | `brand.supportEmail` | Optional | `registrar@stjude.edu.ph` |
+| `BRAND_SUPPORT_PHONE` | `brand.supportPhone` | Optional | `+63284440100` |
+| `BRAND_VERSION_CODE` | `brand.versionCode` | Optional | `1` |
+| `BRAND_VERSION_NAME` | `brand.versionName` | Optional | `1.0.0` |
+| `BRAND_APP_LINK_HOST` | `brand.appLinkHost` | Optional | `portal.stjude.edu.ph` |
+| `BRAND_PROPERTIES` | Entire `.properties` payload | Optional | Multiline `key=value` text |
+
+*\*Required either in GitHub Actions Secrets or in [`school-brand.properties`](./school-brand.properties).*
+
+**Configuration Precedence Order (highest to lowest):**
+1. Manual `workflow_dispatch` inputs (`version_name`, `version_code`)
+2. Individual `BRAND_*` GitHub Actions Secrets
+3. Multiline `BRAND_PROPERTIES` GitHub Actions Secret
+4. Checked-in [`school-brand.properties`](./school-brand.properties) defaults (can be omitted completely if Secrets supply all keys)
+
+*(Optional fallback)* If you prefer repository-based defaults or only want to store sensitive URLs/contacts as Secrets, keep non-sensitive defaults in [`school-brand.properties`](./school-brand.properties) (including `brand.resOverlayDir=res-overlay` for custom launcher artwork).
 
 ### 3. Customize Your App Icon (`res-overlay/`)
 Replace the starter adaptive icon files inside [`res-overlay/`](./res-overlay/):

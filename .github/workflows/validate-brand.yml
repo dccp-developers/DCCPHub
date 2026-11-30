@@ -21,57 +21,53 @@ jobs:
           import xml.etree.ElementTree as ET
 
           props_path = Path("school-brand.properties")
-          if not props_path.is_file():
-              sys.exit("Missing school-brand.properties at repository root.")
-
           props: dict[str, str] = {}
-          for raw_line in props_path.read_text(encoding="utf-8").splitlines():
-              line = raw_line.strip()
-              if not line or line.startswith("#") or "=" not in line:
-                  continue
-              key, value = line.split("=", 1)
-              props[key.strip()] = value.strip()
+          if props_path.is_file():
+              for raw_line in props_path.read_text(encoding="utf-8").splitlines():
+                  line = raw_line.strip()
+                  if not line or line.startswith("#") or "=" not in line:
+                      continue
+                  key, value = line.split("=", 1)
+                  props[key.strip()] = value.strip()
 
-          required = [
-              "brand.applicationId",
-              "brand.appName",
-              "brand.shortCode",
-              "brand.defaultPrimaryHex",
-              "brand.versionCode",
-              "brand.versionName",
-          ]
-          missing = [k for k in required if not props.get(k)]
-          if missing:
-              sys.exit(f"Missing required keys in school-brand.properties: {', '.join(missing)}")
+              app_id = props.get("brand.applicationId", "")
+              if app_id and not re.fullmatch(r"[a-z][a-z0-9_]*(\.[a-z0-9_]+)+", app_id):
+                  sys.exit(f"Invalid Android applicationId '{app_id}'. Expected reverse-domain format like edu.school.portal.")
 
-          app_id = props["brand.applicationId"]
-          if not re.fullmatch(r"[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+", app_id):
-              sys.exit(f"Invalid Android applicationId '{app_id}'. Expected reverse-domain format like edu.school.portal.")
+              locked_url = props.get("brand.lockedServerUrl", "")
+              if locked_url and not re.match(r"^https?://[A-Za-z0-9.-]+(:\d+)?(/.*)?$", locked_url):
+                  sys.exit(f"Invalid brand.lockedServerUrl '{locked_url}'. Must start with https:// or http://.")
 
-          locked_url = props.get("brand.lockedServerUrl", "")
-          if locked_url and not re.match(r"^https?://[A-Za-z0-9.-]+(:\d+)?(/.*)?$", locked_url):
-              sys.exit(f"Invalid brand.lockedServerUrl '{locked_url}'. Must start with https:// or http://.")
+              hex_color = props.get("brand.defaultPrimaryHex", "")
+              if hex_color and not re.fullmatch(r"#[0-9A-Fa-f]{6}", hex_color):
+                  sys.exit(f"Invalid brand.defaultPrimaryHex '{hex_color}'. Expected #RRGGBB.")
 
-          hex_color = props["brand.defaultPrimaryHex"]
-          if not re.fullmatch(r"#[0-9A-Fa-f]{6}", hex_color):
-              sys.exit(f"Invalid brand.defaultPrimaryHex '{hex_color}'. Expected #RRGGBB.")
+              vc_raw = props.get("brand.versionCode", "")
+              if vc_raw:
+                  try:
+                      if int(vc_raw) < 1:
+                          raise ValueError
+                  except ValueError:
+                      sys.exit(f"brand.versionCode must be a positive integer, got '{vc_raw}'.")
+          else:
+              print("Notice: school-brand.properties not found; expecting branding configuration via GitHub Actions Secrets.")
 
-          try:
-              vc = int(props["brand.versionCode"])
-              if vc < 1:
-                  raise ValueError
-          except ValueError:
-              sys.exit(f"brand.versionCode must be a positive integer, got '{props['brand.versionCode']}'.")
-
-          overlay_dir = props.get("brand.resOverlayDir", "").strip()
-          if overlay_dir:
+          overlay_dir = props.get("brand.resOverlayDir", "res-overlay").strip()
+          if overlay_dir and Path(overlay_dir).is_dir():
               overlay_path = Path(overlay_dir)
-              if not overlay_path.is_dir():
-                  sys.exit(f"brand.resOverlayDir='{overlay_dir}' does not exist.")
               for xml_file in overlay_path.rglob("*.xml"):
                   try:
                       ET.parse(xml_file)
                   except ET.ParseError as exc:
                       sys.exit(f"Invalid XML in {xml_file}: {exc}")
+          elif props.get("brand.resOverlayDir", "").strip():
+              sys.exit(f"brand.resOverlayDir='{overlay_dir}' does not exist.")
 
-          print(f"Validated branding config for {props['brand.appName']} ({app_id}) v{props['brand.versionName']} ({vc}).")
+          if props:
+              app_label = props.get("brand.appName", "<from-secrets>")
+              app_id = props.get("brand.applicationId", "<from-secrets>")
+              vn = props.get("brand.versionName", "<default>")
+              vc = props.get("brand.versionCode", "<default>")
+              print(f"Validated branding config for {app_label} ({app_id}) v{vn} ({vc}).")
+          else:
+              print("Validated repository structure for secrets-based branding.")
