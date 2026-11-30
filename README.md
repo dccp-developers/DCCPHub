@@ -77,12 +77,11 @@ KoAkademy automatically publishes `GET /.well-known/assetlinks.json` and `GET /m
 
 ## Building & Releasing
 
-- **Manual Build (APK + AAB):** Go to **Actions → Release School Branded App → Run workflow**, optionally set `upstream_ref` (e.g. `main` or `v1.4.0`), and download the `koakademy-branded-android` artifact.
-- **Tagged GitHub Release:** Bump `brand.versionCode` / `brand.versionName` in `school-brand.properties`, then push a tag:
-  ```bash
-  git tag v1.0.0 && git push origin v1.0.0
-  ```
-  GitHub Actions builds the branded APK + AAB and automatically publishes a GitHub Release with both binaries attached.
+- **Automatic Upstream Sync (Zero-Config):** Every 6 hours, [`.github/workflows/release.yml`](./.github/workflows/release.yml) checks `koamishin/koakademy-mobile` for a newer release (for example `v0.1`). Whenever a new upstream release appears that your repository has not built yet, GitHub Actions automatically builds your branded `.apk` + `.aab` (deriving monotonic `versionCode` from semver, e.g. `v0.1` → `100`) and publishes a matching GitHub Release.
+  - **Template vs. Fork note:** Repositories created via **Use this template** run scheduled workflows automatically. If you used **Fork**, open your fork's **Actions** tab once and click **Enable workflows** so the 6-hour sync schedule is active.
+  - **Instant webhook trigger:** The workflow also listens for `repository_dispatch` events of type `upstream-release` if you want instant push notifications instead of waiting for the 6-hour check.
+- **Manual Build (APK + AAB):** Go to **Actions → Release School Branded App → Run workflow** (`upstream_ref` defaults to `latest`, or pick `main` / a specific tag; enable `publish_release` if you also want it published as a GitHub Release).
+- **Tagged GitHub Release:** Push your own tag (e.g. `git tag v0.1 && git push origin v0.1`) to immediately build against that upstream tag (or latest release) and publish a GitHub Release with both binaries attached.
 
 ## Updating Upstream KoAkademy Mobile
-Whenever `koamishin/koakademy-mobile` publishes a new version tag (e.g. `v1.5.0`), edit `upstream_ref` in [`.github/workflows/release.yml`](./.github/workflows/release.yml) or specify it in **Run workflow** — zero forks and zero merge conflicts.
+Updates flow automatically from **[koamishin/koakademy-mobile](https://github.com/koamishin/koakademy-mobile)** releases into your repository with **zero forks and zero merge conflicts** — no manual workflow edits required.
