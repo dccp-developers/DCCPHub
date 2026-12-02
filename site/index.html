@@ -78,23 +78,31 @@
         <div class="glow" aria-hidden="true"></div>
         <div class="phone-rise">
           <div class="phone-float">
-            <div class="phone" id="phone" role="img" aria-label="DCCP Hub app on an Android phone showing Class Schedule, Grades, Enrollment and Passkeys">
-              <div class="screen">
-                <div class="status"><span>9:41</span><span>5G&nbsp;&nbsp;100%</span></div>
-                <div class="app-head">
-                  <span class="app-icon"><img src="assets/dccp-logo.png" srcset="assets/dccp-logo.png 1x, assets/dccp-logo@2x.png 2x" width="44" height="44" alt=""></span>
-                  <div><small>Good morning</small><strong>DCCP Hub</strong></div>
+            <div class="phone-flip" id="phone-flip">
+              <div class="phone" id="phone" role="group" aria-roledescription="carousel" aria-label="DCCP Hub app screens — click to flip to the next screen" tabindex="0">
+                <div class="screen">
+                  <div class="flipper" id="flipper">
+                    <img class="shot is-active" src="assets/screens/grades-overview.jpg" width="640" height="1437" alt="DCCP Hub Grades screen showing term GWA, Dean's list and the degree checklist">
+                    <img class="shot" src="assets/screens/grades-checklist.jpg" width="640" height="1437" alt="Grades checklist by semester with retake attempts for each course">
+                    <img class="shot" src="assets/screens/tuition-finance.jpg" width="640" height="1437" alt="Tuition and finance screen with remaining balance and installment schedule">
+                    <img class="shot" src="assets/screens/tuition-history.jpg" width="640" height="1437" alt="Billing history by semester with statement of account PDFs">
+                  </div>
+                  <div class="glare" aria-hidden="true"></div>
                 </div>
-                <div class="module blue grow-2"><span class="badge">Class Schedule</span><h4>Next class<br>in 40 minutes</h4><p>Room 204 · Sample data</p></div>
-                <div class="row-2">
-                  <div class="module deep"><span class="badge">Grades</span><h4>View your<br>grades</h4></div>
-                  <div class="module pine"><span class="badge">Enrollment</span><h4>Enroll<br>online</h4></div>
-                </div>
-                <div class="module sky" style="flex:0.7"><i class="ping" aria-hidden="true"></i><span class="badge">Passkeys</span><h4>Sign in with<br>one tap</h4></div>
-                <div class="home-bar"></div>
-                <div class="glare" aria-hidden="true"></div>
               </div>
             </div>
+          </div>
+        </div>
+        <div class="stage-meta">
+          <div class="shot-caption" id="shot-caption" aria-live="polite">
+            <strong>Academic standing</strong>
+            <span>Term GWA, Dean's list and your degree checklist</span>
+          </div>
+          <div class="dots" id="dots" role="tablist" aria-label="Choose app screen">
+            <button type="button" class="dot is-active" role="tab" aria-selected="true" aria-label="Academic standing"></button>
+            <button type="button" class="dot" role="tab" aria-selected="false" aria-label="Grades and retakes"></button>
+            <button type="button" class="dot" role="tab" aria-selected="false" aria-label="Tuition and finance"></button>
+            <button type="button" class="dot" role="tab" aria-selected="false" aria-label="Billing history"></button>
           </div>
         </div>
       </div>

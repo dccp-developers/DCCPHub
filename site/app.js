@@ -130,3 +130,169 @@
   });
   hero.addEventListener("pointerleave", function () { tx = 0; ty = 0; kick(); });
 })();
+
+// ---------- Phone 3D flip carousel ----------
+(function () {
+  "use strict";
+  var flipWrap = document.getElementById("phone-flip");
+  var phone = document.getElementById("phone");
+  var flipper = document.getElementById("flipper");
+  var caption = document.getElementById("shot-caption");
+  var dotsWrap = document.getElementById("dots");
+  var stage = document.querySelector(".stage");
+  if (!flipWrap || !phone || !flipper || !dotsWrap) return;
+
+  var shots = flipper.querySelectorAll(".shot");
+  var dots = dotsWrap.querySelectorAll(".dot");
+  if (shots.length < 2) return;
+
+  var captions = [
+    { title: "Academic standing", desc: "Term GWA, Dean's list and your degree checklist" },
+    { title: "Grades & retakes", desc: "Semester-by-semester grades and attempt history" },
+    { title: "Tuition & finance", desc: "Remaining balance, SOA PDF and installment schedule" },
+    { title: "Billing history", desc: "Settled semesters and statements of account at a glance" }
+  ];
+
+  var CYCLE_MS = 4600;
+  var OUT_MS = 320;
+  var IN_MS = 520;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var current = 0;
+  var flipping = false;
+  var paused = false;
+  var timer = null;
+  var remaining = CYCLE_MS;
+  var startedAt = Date.now();
+
+  if (stage) stage.style.setProperty("--cycle-ms", CYCLE_MS + "ms");
+
+  function setDotActive(idx, restartAnim) {
+    for (var i = 0; i < dots.length; i++) {
+      var active = i === idx;
+      dots[i].classList.remove("is-active");
+      dots[i].setAttribute("aria-selected", active ? "true" : "false");
+      if (active) {
+        if (restartAnim) void dots[i].offsetWidth;
+        dots[i].classList.add("is-active");
+      }
+    }
+  }
+
+  function applyContent(idx) {
+    for (var i = 0; i < shots.length; i++) {
+      shots[i].classList.toggle("is-active", i === idx);
+    }
+    if (caption && captions[idx]) {
+      var strong = caption.querySelector("strong");
+      var span = caption.querySelector("span");
+      if (strong) strong.textContent = captions[idx].title;
+      if (span) span.textContent = captions[idx].desc;
+    }
+    setDotActive(idx, true);
+    current = idx;
+  }
+
+  function schedule(delay) {
+    clearTimeout(timer);
+    if (reduce || paused || document.hidden) return;
+    remaining = typeof delay === "number" ? delay : CYCLE_MS;
+    startedAt = Date.now();
+    timer = setTimeout(function () {
+      flipTo((current + 1) % shots.length, 1);
+    }, remaining);
+  }
+
+  function flipTo(nextIndex, dir) {
+    if (nextIndex === current || flipping) return;
+    clearTimeout(timer);
+
+    if (reduce) {
+      applyContent(nextIndex);
+      return;
+    }
+
+    flipping = true;
+    var direction = dir || (nextIndex > current ? 1 : -1);
+    var outCls = direction > 0 ? "flip-out-next" : "flip-out-prev";
+    var inCls = direction > 0 ? "flip-in-next" : "flip-in-prev";
+
+    flipWrap.classList.remove("flip-out-next", "flip-in-next", "flip-out-prev", "flip-in-prev");
+    void flipWrap.offsetWidth;
+    flipWrap.classList.add("is-flipping", outCls);
+    if (caption) caption.classList.add("is-swapping");
+
+    setTimeout(function () {
+      applyContent(nextIndex);
+      if (caption) caption.classList.remove("is-swapping");
+      flipWrap.classList.remove(outCls);
+      void flipWrap.offsetWidth;
+      flipWrap.classList.add(inCls);
+
+      setTimeout(function () {
+        flipWrap.classList.remove(inCls, "is-flipping");
+        flipping = false;
+        schedule(CYCLE_MS);
+      }, IN_MS);
+    }, OUT_MS);
+  }
+
+  function pause() {
+    if (paused) return;
+    paused = true;
+    clearTimeout(timer);
+    remaining = Math.max(400, remaining - (Date.now() - startedAt));
+    if (stage) stage.classList.add("is-paused");
+  }
+  function resume() {
+    if (!paused) return;
+    paused = false;
+    if (stage) stage.classList.remove("is-paused");
+    if (!flipping) schedule(remaining);
+  }
+
+  phone.addEventListener("click", function () {
+    flipTo((current + 1) % shots.length, 1);
+  });
+  phone.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight" || e.key === " " || e.key === "Enter") {
+      e.preventDefault();
+      flipTo((current + 1) % shots.length, 1);
+    } else if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      flipTo((current - 1 + shots.length) % shots.length, -1);
+    }
+  });
+
+  Array.prototype.forEach.call(dots, function (dot, idx) {
+    dot.addEventListener("click", function () {
+      flipTo(idx, idx > current ? 1 : -1);
+    });
+  });
+
+  // Touch swipe on the phone
+  var touchX = null;
+  phone.addEventListener("touchstart", function (e) {
+    if (e.touches && e.touches.length === 1) touchX = e.touches[0].clientX;
+  }, { passive: true });
+  phone.addEventListener("touchend", function (e) {
+    if (touchX === null || !e.changedTouches || !e.changedTouches.length) return;
+    var dx = e.changedTouches[0].clientX - touchX;
+    touchX = null;
+    if (Math.abs(dx) > 40) {
+      if (dx < 0) flipTo((current + 1) % shots.length, 1);
+      else flipTo((current - 1 + shots.length) % shots.length, -1);
+    }
+  }, { passive: true });
+
+  phone.addEventListener("mouseenter", pause);
+  phone.addEventListener("mouseleave", resume);
+  dotsWrap.addEventListener("mouseenter", pause);
+  dotsWrap.addEventListener("mouseleave", resume);
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) clearTimeout(timer);
+    else if (!paused && !flipping) { setDotActive(current, true); schedule(CYCLE_MS); }
+  });
+
+  schedule(CYCLE_MS);
+})();
