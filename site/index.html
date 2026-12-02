@@ -48,6 +48,7 @@
   <div class="nav-inner">
     <a class="wordmark" href="#top" aria-label="DCCP Hub home"><img class="logo-sm" src="assets/dccp-logo.png" srcset="assets/dccp-logo.png 1x, assets/dccp-logo@2x.png 2x" width="36" height="36" alt="">DCCP Hub</a>
     <nav class="nav-links" aria-label="Primary">
+      <a class="plain" href="#showcase">Preview</a>
       <a class="plain" href="#features">Features</a>
       <a class="plain" href="#install">Install</a>
       <a class="plain" href="#releases">Releases</a>
@@ -63,9 +64,9 @@
   <!-- Hero -->
   <section class="hero">
     <div class="wrap">
-      <h1 class="display">Your campus.<br>Always in hand.</h1>
+      <h1 class="display" id="hero-title">Your campus.<br>Always in hand.</h1>
 
-      <div class="hero-cta">
+      <div class="hero-cta" id="hero-cta">
         <a class="pill" href="https://github.com/dccp-developers/DCCPHub/releases/latest" data-apk>
           <svg aria-hidden="true"><use href="#i-android"/></svg>Download for Android
         </a>
@@ -73,38 +74,47 @@
           <a href="https://github.com/dccp-developers/DCCPHub/releases">View GitHub Releases · Signed .apk &amp; .aab</a>
         </p>
       </div>
+    </div>
+  </section>
 
-      <div class="stage">
-        <div class="glow" aria-hidden="true"></div>
-        <div class="phone-rise">
-          <div class="phone-float">
-            <div class="phone-flip" id="phone-flip">
-              <div class="phone" id="phone" role="group" aria-roledescription="carousel" aria-label="DCCP Hub app screens — click to flip to the next screen" tabindex="0">
-                <div class="screen">
-                  <div class="flipper" id="flipper">
-                    <img class="shot is-active" src="assets/screens/grades-overview.jpg" width="640" height="1437" alt="DCCP Hub Grades screen showing term GWA, Dean's list and the degree checklist">
-                    <img class="shot" src="assets/screens/grades-checklist.jpg" width="640" height="1437" alt="Grades checklist by semester with retake attempts for each course">
-                    <img class="shot" src="assets/screens/tuition-finance.jpg" width="640" height="1437" alt="Tuition and finance screen with remaining balance and installment schedule">
-                    <img class="shot" src="assets/screens/tuition-history.jpg" width="640" height="1437" alt="Billing history by semester with statement of account PDFs">
-                  </div>
-                  <div class="glare" aria-hidden="true"></div>
+  <!-- Scroll-driven phone showcase (pinned via GSAP ScrollTrigger) -->
+  <section class="showcase" id="showcase" aria-label="DCCP Hub app preview">
+    <div class="showcase-pin" id="showcase-pin">
+      <div class="glow" id="showcase-glow" aria-hidden="true"></div>
+
+      <div class="chapter-head" id="chapter-head" aria-live="polite">
+        <span class="chapter-index" id="chapter-index">01 / 04</span>
+        <h2 class="chapter-title" id="chapter-title">Academic standing</h2>
+        <p class="chapter-desc" id="chapter-desc">Term GWA, Dean's list and your degree checklist</p>
+      </div>
+
+      <div class="phone-stage">
+        <div class="phone-scroll" id="phone-scroll">
+          <div class="phone-flip" id="phone-flip">
+            <div class="phone" id="phone" role="group" aria-roledescription="carousel" aria-label="DCCP Hub app screens — scroll or click to flip" tabindex="0">
+              <div class="screen">
+                <div class="flipper" id="flipper">
+                  <img class="shot is-active" src="assets/screens/grades-overview.jpg" width="640" height="1437" alt="DCCP Hub Grades screen showing term GWA, Dean's list and the degree checklist">
+                  <img class="shot" src="assets/screens/grades-checklist.jpg" width="640" height="1437" alt="Grades checklist by semester with retake attempts for each course">
+                  <img class="shot" src="assets/screens/tuition-finance.jpg" width="640" height="1437" alt="Tuition and finance screen with remaining balance and installment schedule">
+                  <img class="shot" src="assets/screens/tuition-history.jpg" width="640" height="1437" alt="Billing history by semester with statement of account PDFs">
                 </div>
+                <div class="glare" id="phone-glare" aria-hidden="true"></div>
               </div>
             </div>
           </div>
         </div>
-        <div class="stage-meta">
-          <div class="shot-caption" id="shot-caption" aria-live="polite">
-            <strong>Academic standing</strong>
-            <span>Term GWA, Dean's list and your degree checklist</span>
-          </div>
-          <div class="dots" id="dots" role="tablist" aria-label="Choose app screen">
-            <button type="button" class="dot is-active" role="tab" aria-selected="true" aria-label="Academic standing"></button>
-            <button type="button" class="dot" role="tab" aria-selected="false" aria-label="Grades and retakes"></button>
-            <button type="button" class="dot" role="tab" aria-selected="false" aria-label="Tuition and finance"></button>
-            <button type="button" class="dot" role="tab" aria-selected="false" aria-label="Billing history"></button>
-          </div>
+      </div>
+
+      <div class="chapter-nav">
+        <div class="chapter-tabs" id="dots" role="tablist" aria-label="Choose app screen">
+          <button type="button" class="chapter-tab is-active" role="tab" aria-selected="true">Grades</button>
+          <button type="button" class="chapter-tab" role="tab" aria-selected="false">Checklist</button>
+          <button type="button" class="chapter-tab" role="tab" aria-selected="false">Finance</button>
+          <button type="button" class="chapter-tab" role="tab" aria-selected="false">History</button>
         </div>
+        <div class="scroll-track" aria-hidden="true"><span class="scroll-fill" id="scroll-fill"></span></div>
+        <span class="scroll-hint caption" id="scroll-hint">Scroll to flip through screens</span>
       </div>
     </div>
   </section>
@@ -227,6 +237,8 @@
 </footer>
 
 <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
 <script src="app.js" defer></script>
 </body>
 </html>
