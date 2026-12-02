@@ -1,7 +1,7 @@
-﻿name: Release School Branded App
+name: Release School Branded App
 
 # Thin caller: all logic lives in koamishin/koakademy-mobile (sync-release.yml),
-# so upstream improvements reach your school automatically.
+# so upstream improvements reach DCCP automatically. Checks for a new KoAkademy Mobile release every 6 hours.
 on:
   schedule:
     - cron: "0 */6 * * *"
@@ -36,6 +36,10 @@ on:
         description: "Rebuild even if a matching release exists"
         default: false
         type: boolean
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   sync:

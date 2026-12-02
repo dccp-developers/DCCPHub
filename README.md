@@ -1,87 +1,209 @@
-# KoAkademy Mobile — White-Label Institution Template
+# DCCP Hub — Official Mobile App of Data Center College of the Philippines
 
-Build and publish your school's **custom-branded Android app** (your own Play Store `applicationId`, launcher icon, app name, color palette, and locked campus server URL) using GitHub Actions — **without ever forking KoAkademy Mobile's Kotlin source code**.
+**DCCP Hub** is the white-label Android build of **[KoAkademy Mobile](https://github.com/koamishin/koakademy-mobile)** for **Data Center College of the Philippines of Baguio City, Inc. (DCCP)**.
 
-When **[koamishin/koakademy-mobile](https://github.com/koamishin/koakademy-mobile)** releases a new version, bump `upstream_ref` or re-run the workflow and receive every bug fix and new feature with **zero merge conflicts**.
+It is the same KoAkademy Mobile app, locked to DCCP's own campus server and branded with DCCP's name, colors, and launcher icon. This repository holds only DCCP's branding configuration and CI workflows. **It contains no KoAkademy Kotlin source code and is not a fork of it.** GitHub Actions pulls the upstream source and applies DCCP branding at build time.
+
+> [!NOTE]
+> New KoAkademy Mobile releases are detected, built, and published here automatically. See [Automatic Releases](#automatic-releases).
 
 ---
 
-## Quick Start (5 Minutes)
+## Contents
 
-### 1. Create Your School's Repository
-Click **Use this template → Create a new repository** (or **Fork**) on GitHub to copy these configuration files into your institution's GitHub organization.
+- [What this repository contains](#what-this-repository-contains)
+- [Automatic releases](#automatic-releases)
+- [Branding configuration](#branding-configuration)
+- [Launcher icon](#launcher-icon)
+- [Signing the app](#signing-the-app)
+- [Server setup: App Links and Passkeys](#server-setup-app-links-and-passkeys)
+- [Manual builds](#manual-builds)
+- [Troubleshooting](#troubleshooting)
 
-### 2. Configure Institution Branding via GitHub Actions Secrets (Recommended)
-Open **Settings → Secrets and variables → Actions** in your repository. Supplying your school's configuration via Secrets keeps URLs, support contacts, and brand settings private even on a public fork.
+---
 
-Add any of the individual secrets below (**Option A**), **or** paste an entire `.properties` block into one multiline `BRAND_PROPERTIES` secret (**Option B**):
+## What this repository contains
 
-| Secret Name | Equivalent `school-brand.properties` Key | Required? | Example |
-| --- | --- | --- | --- |
-| `BRAND_APPLICATION_ID` | `brand.applicationId` | Yes* | `ph.edu.stjude.portal` |
-| `BRAND_APP_NAME` | `brand.appName` | Yes* | `St. Jude Portal` |
-| `BRAND_LOCKED_SERVER_URL` | `brand.lockedServerUrl` | Yes* | `https://portal.stjude.edu.ph` |
-| `BRAND_SHORT_CODE` | `brand.shortCode` | Optional | `SJC` |
-| `BRAND_PRIMARY_HEX` | `brand.defaultPrimaryHex` | Optional | `#1B6B4A` |
-| `BRAND_SUPPORT_EMAIL` | `brand.supportEmail` | Optional | `registrar@stjude.edu.ph` |
-| `BRAND_SUPPORT_PHONE` | `brand.supportPhone` | Optional | `+63284440100` |
-| `BRAND_VERSION_CODE` | `brand.versionCode` | Optional | `1` |
-| `BRAND_VERSION_NAME` | `brand.versionName` | Optional | `1.0.0` |
-| `BRAND_APP_LINK_HOST` | `brand.appLinkHost` | Optional | `portal.stjude.edu.ph` |
-| `BRAND_PROPERTIES` | Entire `.properties` payload | Optional | Multiline `key=value` text |
+| Path | Purpose |
+| --- | --- |
+| [`school-brand.properties`](./school-brand.properties) | DCCP branding defaults: app name, package ID, server URL, colors, support contacts. |
+| [`res-overlay/`](./res-overlay/) | DCCP launcher icon resources that override the upstream defaults. See [`res-overlay/README.md`](./res-overlay/README.md). |
+| [`.github/workflows/release.yml`](./.github/workflows/release.yml) | Automated sync and release workflow. It is a thin caller of KoAkademy's central workflow. |
+| [`.github/workflows/validate-brand.yml`](./.github/workflows/validate-brand.yml) | Checks branding values and icon XML on every push and pull request. |
 
-*\*Required either in GitHub Actions Secrets or in [`school-brand.properties`](./school-brand.properties).*
+---
 
-**Configuration Precedence Order (highest to lowest):**
+## Automatic releases
+
+Every new KoAkademy Mobile release is turned into a DCCP-branded release without any manual step.
+
+```mermaid
+flowchart LR
+    A["New release on<br/>koamishin/koakademy-mobile"] --> B{"Detected by"}
+    B -->|"Every 6 hours"| C["release.yml"]
+    B -->|"repository_dispatch:<br/>upstream-release"| C
+    C --> D{"Already built<br/>this tag?"}
+    D -->|Yes| E["Skip"]
+    D -->|No| F["Build DCCP-branded<br/>APK + AAB"]
+    F --> G["Publish GitHub Release<br/>with both files attached"]
+```
+
+**How it works**
+
+1. [`release.yml`](./.github/workflows/release.yml) runs **every 6 hours** and checks the latest release of `koamishin/koakademy-mobile`.
+2. If there is a release DCCP Hub has not built yet (for example `v0.2`), the workflow:
+   - checks out that upstream tag,
+   - applies the DCCP branding and `res-overlay/` icon,
+   - builds a signed **`.apk`** (direct install) and **`.aab`** (Play Store),
+   - derives a monotonic `versionCode` from the version (for example `v0.1` becomes `100`),
+   - publishes a **GitHub Release** with the same tag and both files attached.
+3. If a release for that tag already exists, the run is skipped.
+
+**Triggers**
+
+| Trigger | When it runs | Notes |
+| --- | --- | --- |
+| Schedule | Every 6 hours (`0 */6 * * *`) | Zero-config. This is the main automation. |
+| `repository_dispatch` (`upstream-release`) | Immediately, when sent | Optional. Use it if you want a build the moment upstream publishes, instead of waiting up to 6 hours. |
+| Manual (`workflow_dispatch`) | On demand | Build `latest`, `main`, or a specific tag. See [Manual builds](#manual-builds). |
+| Tag push (`v*`) | When DCCP pushes its own tag | Builds against that upstream tag and publishes a release. |
+
+> [!IMPORTANT]
+> GitHub only runs scheduled workflows on the **default branch**, and pauses them after **60 days without repository activity**. If the schedule stops, open **Actions → Release School Branded App** and click **Enable workflow**. Any push to `main` also resets the timer.
+
+Because [`release.yml`](./.github/workflows/release.yml) only calls `koamishin/koakademy-mobile/.github/workflows/sync-release.yml@main`, upstream improvements to the build process reach DCCP automatically. **You never edit the workflow to follow KoAkademy updates.**
+
+### Triggering a build instantly (optional)
+
+To skip the 6-hour wait, send a `repository_dispatch` event to this repository. This needs a token with permission to this repo:
+
+```bash
+gh api repos/dccp-developers/DCCPHub/dispatches \
+  -f event_type=upstream-release \
+  -f 'client_payload[tag]=v0.2'
+```
+
+---
+
+## Branding configuration
+
+DCCP's identity is applied in three layers. Higher layers override lower ones.
+
 1. Manual `workflow_dispatch` inputs (`version_name`, `version_code`)
-2. Individual `BRAND_*` GitHub Actions Secrets
-3. Multiline `BRAND_PROPERTIES` GitHub Actions Secret
-4. Checked-in [`school-brand.properties`](./school-brand.properties) defaults (can be omitted completely if Secrets supply all keys)
+2. Individual `BRAND_*` **GitHub Actions Secrets**
+3. A multiline `BRAND_PROPERTIES` secret
+4. The checked-in [`school-brand.properties`](./school-brand.properties) defaults
 
-*(Optional fallback)* If you prefer repository-based defaults or only want to store sensitive URLs/contacts as Secrets, keep non-sensitive defaults in [`school-brand.properties`](./school-brand.properties) (including `brand.resOverlayDir=res-overlay` for custom launcher artwork).
+Set secrets under **Settings → Secrets and variables → Actions**.
 
-### 3. Customize Your App Icon (`res-overlay/`)
-Replace the starter adaptive icon files inside [`res-overlay/`](./res-overlay/):
-- [`res-overlay/drawable/ic_koakademy_launcher_fg.xml`](./res-overlay/drawable/ic_koakademy_launcher_fg.xml) — Foreground crest inside the 66dp adaptive safe zone
-- [`res-overlay/drawable/ic_launcher_bg_terracotta.xml`](./res-overlay/drawable/ic_launcher_bg_terracotta.xml) — Background color (`#1B6B4A` in the starter example)
+| Secret | `school-brand.properties` key | Meaning for DCCP |
+| --- | --- | --- |
+| `BRAND_APPLICATION_ID` | `brand.applicationId` | Android package ID (the Play Store ID). It can never change after publishing. |
+| `BRAND_APP_NAME` | `brand.appName` | Name under the launcher icon, for example `DCCP Hub`. |
+| `BRAND_LOCKED_SERVER_URL` | `brand.lockedServerUrl` | DCCP's KoAkademy server. The app connects only to this URL. |
+| `BRAND_SHORT_CODE` | `brand.shortCode` | Monogram shown before the logo loads, for example `DCCP`. |
+| `BRAND_PRIMARY_HEX` | `brand.defaultPrimaryHex` | DCCP's primary color (`#RRGGBB`). |
+| `BRAND_SUPPORT_EMAIL` | `brand.supportEmail` | Help contact shown in Forgot Password and Support. |
+| `BRAND_SUPPORT_PHONE` | `brand.supportPhone` | Helpdesk phone number. |
+| `BRAND_VERSION_CODE` | `brand.versionCode` | Only used when no release version is derived (manual builds). |
+| `BRAND_VERSION_NAME` | `brand.versionName` | Only used when no release version is derived (manual builds). |
+| `BRAND_APP_LINK_HOST` | `brand.appLinkHost` | Hostname for verified HTTPS App Links. |
+| `BRAND_PROPERTIES` | whole file | Optional. Paste the full `.properties` content as one secret. |
 
-See [`res-overlay/README.md`](./res-overlay/README.md) for raster PNG icon instructions.
+> [!TIP]
+> Use Secrets for the server URL and support contacts if this repository is ever made public. Keep non-sensitive defaults in `school-brand.properties`.
 
-### 4. Add Android Signing Secrets (For Signed Release APK / Play Store AAB)
-If you omit these secrets, GitHub Actions still builds unsigned release artifacts for testing. To produce signed Play Store `.aab` and `.apk` binaries:
+Every push and pull request runs [`validate-brand.yml`](./.github/workflows/validate-brand.yml). It checks the package ID format, server URL, color, version code, and the XML in `res-overlay/`.
 
-1. Generate an upload keystore locally (**never commit `.jks` files** — `.gitignore` already blocks them):
+---
+
+## Launcher icon
+
+The DCCP launcher icon lives in [`res-overlay/`](./res-overlay/) and replaces the upstream icon at build time:
+
+- [`ic_koakademy_launcher_fg.xml`](./res-overlay/drawable/ic_koakademy_launcher_fg.xml) is the foreground (the DCCP mark). Keep it inside the 66dp safe zone of the 108dp adaptive icon.
+- [`ic_launcher_bg_terracotta.xml`](./res-overlay/drawable/ic_launcher_bg_terracotta.xml) is the background color. Match it to `brand.defaultPrimaryHex`.
+
+The filenames keep upstream's `koakademy` and `terracotta` names on purpose. The build overrides by filename, so do not rename them. For PNG icons, see [`res-overlay/README.md`](./res-overlay/README.md).
+
+---
+
+## Signing the app
+
+Without signing secrets, the workflow still builds **unsigned** artifacts for testing. DCCP release builds must be signed with the same keystore every time. Android will not update an app signed with a different key.
+
+1. Generate the keystore once and store it safely **outside** this repo. `.gitignore` already blocks `*.jks`:
    ```bash
-   keytool -genkey -v -keystore release.jks -alias campus -keyalg RSA -keysize 2048 -validity 10000
+   keytool -genkey -v -keystore dccp-release.jks -alias dccp -keyalg RSA -keysize 2048 -validity 10000
    ```
-2. Print your SHA-256 fingerprint and Base64-encode the keystore:
+2. Get the SHA-256 fingerprint and Base64 value:
    ```bash
-   keytool -list -v -keystore release.jks -alias campus
-   base64 -w 0 release.jks   # macOS: base64 -i release.jks
+   keytool -list -v -keystore dccp-release.jks -alias dccp
+   base64 -w 0 dccp-release.jks      # macOS: base64 -i dccp-release.jks
    ```
-3. In your GitHub repo open **Settings → Secrets and variables → Actions** and add:
-   - `ANDROID_KEYSTORE_BASE64` — base64 string of `release.jks`
-   - `ANDROID_KEYSTORE_PASSWORD` — keystore password
-   - `ANDROID_KEY_ALIAS` — e.g. `campus`
-   - `ANDROID_KEY_PASSWORD` — key password
+3. Add these Actions secrets:
 
-### 5. Enable Verified App Links & Google Passkeys on Your KoAkademy Server
-In your KoAkademy Laravel server `.env`, add your white-label package ID and SHA-256 fingerprint from Step 4:
+   | Secret | Value |
+   | --- | --- |
+   | `ANDROID_KEYSTORE_BASE64` | Base64 of the `.jks` file |
+   | `ANDROID_KEYSTORE_PASSWORD` | Keystore password |
+   | `ANDROID_KEY_ALIAS` | `dccp` (or the alias you used) |
+   | `ANDROID_KEY_PASSWORD` | Key password |
+
+> [!CAUTION]
+> Back up the keystore and its passwords. If they are lost, DCCP can no longer ship updates under the same Play Store listing.
+
+---
+
+## Server setup: App Links and Passkeys
+
+On DCCP's KoAkademy (Laravel) server, add the app's package ID and the SHA-256 fingerprint from the signing step to `.env`:
+
 ```dotenv
-MOBILE_WHITE_LABEL_PACKAGE=ph.edu.stjude.portal
+MOBILE_WHITE_LABEL_PACKAGE=<your brand.applicationId>
 MOBILE_WHITE_LABEL_SHA256=AA:BB:CC:...
 ```
-KoAkademy automatically publishes `GET /.well-known/assetlinks.json` and `GET /mobile/connect` so HTTPS App Links and WebAuthn Passkeys verify natively.
+
+KoAkademy then serves `/.well-known/assetlinks.json` and `/mobile/connect`. This lets the DCCP app verify HTTPS App Links and use Google Passkeys.
 
 ---
 
-## Building & Releasing
+## Manual builds
 
-- **Automatic Upstream Sync (Zero-Config):** Every 6 hours, [`.github/workflows/release.yml`](./.github/workflows/release.yml) checks `koamishin/koakademy-mobile` for a newer release (for example `v0.1`). Whenever a new upstream release appears that your repository has not built yet, GitHub Actions automatically builds your branded `.apk` + `.aab` (deriving monotonic `versionCode` from semver, e.g. `v0.1` → `100`) and publishes a matching GitHub Release.
-  - **Template vs. Fork note:** Repositories created via **Use this template** run scheduled workflows automatically. If you used **Fork**, open your fork's **Actions** tab once and click **Enable workflows** so the 6-hour sync schedule is active.
-  - **Instant webhook trigger:** The workflow also listens for `repository_dispatch` events of type `upstream-release` if you want instant push notifications instead of waiting for the 6-hour check.
-- **Manual Build (APK + AAB):** Go to **Actions → Release School Branded App → Run workflow** (`upstream_ref` defaults to `latest`, or pick `main` / a specific tag; enable `publish_release` if you also want it published as a GitHub Release).
-- **Tagged GitHub Release:** Push your own tag (e.g. `git tag v0.1 && git push origin v0.1`) to immediately build against that upstream tag (or latest release) and publish a GitHub Release with both binaries attached.
+Go to **Actions → Release School Branded App → Run workflow**.
 
-## Updating Upstream KoAkademy Mobile
-Updates flow automatically from **[koamishin/koakademy-mobile](https://github.com/koamishin/koakademy-mobile)** releases into your repository with **zero forks and zero merge conflicts** — no manual workflow edits required.
+| Input | Default | Use |
+| --- | --- | --- |
+| `upstream_ref` | `latest` | `latest`, `main`, or a tag such as `v0.2`. |
+| `build_format` | `both` | `apk`, `aab`, or `both`. |
+| `version_name` / `version_code` | empty | Override the derived version. |
+| `publish_release` | `true` | Publish a GitHub Release with the files attached. |
+| `force_rebuild` | `false` | Rebuild a tag that already has a release. |
+
+You can also push a tag to build and publish immediately:
+
+```bash
+git tag v0.2 && git push origin v0.2
+```
+
+Download the finished `.apk` and `.aab` from the **Releases** page.
+
+---
+
+## Troubleshooting
+
+| Problem | Fix |
+| --- | --- |
+| No new release after upstream published one | Wait up to 6 hours, or run the workflow manually. Check that Actions is enabled and the schedule has not been paused. |
+| Build says the release already exists | The tag was already built. Re-run with `force_rebuild` enabled. |
+| `validate-brand` fails | Open the failed run. It names the invalid key (package ID, URL, color, version code, or icon XML). |
+| Android refuses to update the app | The APK was signed with a different keystore. Always use the same `ANDROID_KEYSTORE_*` secrets. |
+| App Links or Passkeys do not verify | Check that `MOBILE_WHITE_LABEL_PACKAGE` and `MOBILE_WHITE_LABEL_SHA256` on the server match the signed build. |
+
+---
+
+## About
+
+- **Institution:** Data Center College of the Philippines of Baguio City, Inc., Baguio City
+- **Upstream app:** [KoAkademy Mobile](https://github.com/koamishin/koakademy-mobile)
+- **License:** see [LICENSE](./LICENSE)
