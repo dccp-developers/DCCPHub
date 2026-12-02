@@ -76,270 +76,231 @@
     .catch(function () { /* keep static fallback links */ });
 })();
 
-// ---------- GSAP + ScrollTrigger phone choreography & 3D flip ----------
+// ---------- GSAP + ScrollTrigger: Left ↔ Right phone glide + 3D flip + feature spotlights ----------
 (function () {
   "use strict";
 
   var showcasePin = document.getElementById("showcase-pin");
-  var phoneScroll = document.getElementById("phone-scroll");
-  var phoneFlip = document.getElementById("phone-flip");
-  var phone = document.getElementById("phone");
-  var flipper = document.getElementById("flipper");
-  var glare = document.getElementById("phone-glare");
-  var glow = document.getElementById("showcase-glow");
-  var chapterHead = document.getElementById("chapter-head");
-  var chapterIndex = document.getElementById("chapter-index");
-  var chapterTitle = document.getElementById("chapter-title");
-  var chapterDesc = document.getElementById("chapter-desc");
+  var phoneTrack = document.getElementById("phone-track");
+  var phone3d = document.getElementById("phone-3d");
+  var shot0 = document.getElementById("shot-0");
+  var shot1 = document.getElementById("shot-1");
+  var shot2 = document.getElementById("shot-2");
+  var shot3 = document.getElementById("shot-3");
+  var panels = document.querySelectorAll(".chapter-panel");
   var tabsWrap = document.getElementById("dots");
   var scrollFill = document.getElementById("scroll-fill");
-  var scrollHint = document.getElementById("scroll-hint");
 
-  if (!showcasePin || !phoneFlip || !phone || !flipper || !tabsWrap) return;
+  if (!showcasePin || !phoneTrack || !phone3d || !tabsWrap || panels.length < 4) return;
 
-  var shots = flipper.querySelectorAll(".shot");
   var tabs = tabsWrap.querySelectorAll(".chapter-tab");
-  var chapters = [
-    { num: "01 / 04", title: "Academic standing", desc: "Term GWA, Dean's list and your degree checklist" },
-    { num: "02 / 04", title: "Grades & retakes", desc: "Semester-by-semester grades and attempt history" },
-    { num: "03 / 04", title: "Tuition & finance", desc: "Remaining balance, SOA PDF and installment schedule" },
-    { num: "04 / 04", title: "Billing history", desc: "Settled semesters and statements of account at a glance" }
-  ];
-
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var hasGsap = typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined";
-  var current = 0;
-  var flipTl = null;
+  var activeTabIdx = 0;
   var pinST = null;
 
-  function applyScreen(idx) {
-    for (var i = 0; i < shots.length; i++) {
-      shots[i].classList.toggle("is-active", i === idx);
+  // Timeline progress midpoints for the 4 hold plateaus (total timeline = 4.90s)
+  var HOLD_PROGRESS = [0.05, 0.35, 0.65, 0.95];
+
+  function setTabActive(idx) {
+    if (idx === activeTabIdx) return;
+    activeTabIdx = idx;
+    for (var i = 0; i < tabs.length; i++) {
+      var active = i === idx;
+      tabs[i].classList.toggle("is-active", active);
+      tabs[i].setAttribute("aria-selected", active ? "true" : "false");
     }
-    for (var j = 0; j < tabs.length; j++) {
-      var active = j === idx;
-      tabs[j].classList.toggle("is-active", active);
-      tabs[j].setAttribute("aria-selected", active ? "true" : "false");
-    }
-    var ch = chapters[idx];
-    if (ch) {
-      if (chapterIndex) chapterIndex.textContent = ch.num;
-      if (chapterTitle) chapterTitle.textContent = ch.title;
-      if (chapterDesc) chapterDesc.textContent = ch.desc;
-    }
-    if (scrollHint) {
-      scrollHint.textContent = idx === chapters.length - 1
-        ? "Keep scrolling to explore DCCP Hub"
-        : "Scroll to flip through screens";
-    }
-    current = idx;
   }
 
-  function flipTo(nextIndex, dir) {
-    if (nextIndex === current || nextIndex < 0 || nextIndex >= shots.length) return;
+  // Fallback for reduced motion or if GSAP CDN is blocked
+  function fallbackSwitch(idx) {
+    setTabActive(idx);
+    for (var i = 0; i < panels.length; i++) {
+      panels[i].classList.toggle("is-active", i === idx);
+    }
+    var showFront = idx === 0 || idx === 2;
+    phone3d.style.transform = showFront ? "rotateY(0deg)" : "rotateY(180deg)";
+    if (shot0) shot0.classList.toggle("is-active", idx === 0);
+    if (shot2) shot2.classList.toggle("is-active", idx === 2);
+    if (shot1) shot1.classList.toggle("is-active", idx === 1);
+    if (shot3) shot3.classList.toggle("is-active", idx === 3);
+  }
 
-    if (reduce || !hasGsap) {
-      applyScreen(nextIndex);
+  function scrollToChapter(idx) {
+    if (!pinST || reduce || !hasGsap) {
+      fallbackSwitch(idx);
       return;
     }
-
-    var gsap = window.gsap;
-    var direction = dir || (nextIndex > current ? 1 : -1);
-    var outAngle = direction > 0 ? -90 : 90;
-    var inAngle = direction > 0 ? 90 : -90;
-
-    if (flipTl) {
-      flipTl.kill();
-    }
-
-    flipTl = gsap.timeline({
-      onComplete: function () { flipTl = null; }
+    var targetY = pinST.start + (pinST.end - pinST.start) * HOLD_PROGRESS[idx];
+    var proxy = { y: window.scrollY };
+    window.gsap.to(proxy, {
+      y: targetY,
+      duration: 0.9,
+      ease: "power2.inOut",
+      onUpdate: function () { window.scrollTo(0, proxy.y); }
     });
-
-    flipTl
-      .to(phoneFlip, {
-        rotateY: outAngle,
-        rotateZ: direction * -2.2,
-        y: -14,
-        scale: 0.93,
-        duration: 0.25,
-        ease: "power2.in"
-      }, 0)
-      .to(glare, { opacity: 0.92, duration: 0.22, ease: "power2.in" }, 0)
-      .to(chapterHead, {
-        opacity: 0,
-        y: direction > 0 ? -10 : 10,
-        duration: 0.2,
-        ease: "power2.in"
-      }, 0)
-      .add(function () {
-        applyScreen(nextIndex);
-        gsap.set(phoneFlip, { rotateY: inAngle, rotateZ: direction * 2.2 });
-        gsap.set(chapterHead, { y: direction > 0 ? 12 : -12 });
-      })
-      .to(phoneFlip, {
-        rotateY: 0,
-        rotateZ: 0,
-        y: 0,
-        scale: 1,
-        duration: 0.54,
-        ease: "expo.out"
-      })
-      .to(glare, { opacity: 0.38, duration: 0.45, ease: "power2.out" }, "<")
-      .to(chapterHead, {
-        opacity: 1,
-        y: 0,
-        duration: 0.42,
-        ease: "power3.out"
-      }, "<0.04");
   }
 
-  function goToChapter(idx) {
-    if (pinST && !reduce) {
-      var span = pinST.end - pinST.start;
-      var targetY = pinST.start + span * ((idx + 0.12) / chapters.length);
-      window.scrollTo({ top: targetY, behavior: "smooth" });
-    } else {
-      flipTo(idx, idx > current ? 1 : -1);
-    }
-  }
-
-  // Click / keyboard controls work in both scroll-pinned and fallback modes
-  phone.addEventListener("click", function () {
-    var next = (current + 1) % shots.length;
-    goToChapter(next);
+  Array.prototype.forEach.call(tabs, function (tab, idx) {
+    tab.addEventListener("click", function () { scrollToChapter(idx); });
   });
-  phone.addEventListener("keydown", function (e) {
+  phone3d.addEventListener("click", function () {
+    scrollToChapter((activeTabIdx + 1) % 4);
+  });
+  phone3d.addEventListener("keydown", function (e) {
     if (e.key === "ArrowRight" || e.key === " " || e.key === "Enter") {
       e.preventDefault();
-      goToChapter((current + 1) % shots.length);
+      scrollToChapter((activeTabIdx + 1) % 4);
     } else if (e.key === "ArrowLeft") {
       e.preventDefault();
-      goToChapter((current - 1 + shots.length) % shots.length);
+      scrollToChapter((activeTabIdx + 3) % 4);
     }
   });
-  Array.prototype.forEach.call(tabs, function (tab, idx) {
-    tab.addEventListener("click", function () { goToChapter(idx); });
+
+  // Smooth anchor scrolling for top nav links (without CSS scroll-behavior fighting ScrollTrigger)
+  document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+    link.addEventListener("click", function (e) {
+      var id = link.getAttribute("href");
+      if (!id || id === "#") return;
+      var target = document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      var y = target.getBoundingClientRect().top + window.scrollY;
+      if (hasGsap && !reduce) {
+        var proxy = { y: window.scrollY };
+        window.gsap.to(proxy, {
+          y: y,
+          duration: 0.85,
+          ease: "power2.inOut",
+          onUpdate: function () { window.scrollTo(0, proxy.y); }
+        });
+      } else {
+        window.scrollTo(0, y);
+      }
+    });
   });
 
-  if (reduce || !hasGsap) return;
+  if (reduce || !hasGsap) {
+    fallbackSwitch(0);
+    return;
+  }
 
   var gsap = window.gsap;
   var ScrollTrigger = window.ScrollTrigger;
   gsap.registerPlugin(ScrollTrigger);
 
-  // 1. Hero opening entrance
+  function getShift() {
+    if (window.innerWidth <= 860) return 0;
+    return Math.min(265, Math.max(175, Math.round(window.innerWidth * 0.215)));
+  }
+
+  // 1. Hero entrance
   gsap.from(["#hero-title", "#hero-cta"], {
-    y: 28,
+    y: 26,
     opacity: 0,
-    duration: 1.05,
-    stagger: 0.14,
+    duration: 0.95,
+    stagger: 0.12,
     ease: "power3.out",
     clearProps: "transform"
   });
 
-  // 2. Hero parallax soften as showcase rises into view
-  gsap.to(["#hero-title", "#hero-cta"], {
-    y: -44,
-    opacity: 0.18,
-    ease: "none",
-    scrollTrigger: {
-      trigger: ".hero",
-      start: "top top",
-      end: "bottom top",
-      scrub: 0.7
-    }
-  });
+  // 2. Initial resting positions for the pinned showcase (re-applied cleanly on viewport resize)
+  function applyInitialPositions() {
+    gsap.set(phoneTrack, { x: -getShift() });
+  }
+  applyInitialPositions();
+  ScrollTrigger.addEventListener("refreshInit", applyInitialPositions);
+  gsap.set(phone3d, { rotateY: 12, y: 0, scale: 1 });
+  gsap.set(panels[0], { opacity: 1, y: 0, pointerEvents: "auto" });
+  gsap.set([panels[1], panels[2], panels[3]], { opacity: 0, y: 32, pointerEvents: "none" });
+  gsap.set(shot0, { opacity: 1 });
+  gsap.set(shot2, { opacity: 0 });
+  gsap.set(shot1, { opacity: 1 });
+  gsap.set(shot3, { opacity: 0 });
 
-  // 3. Phone stage glides gently up into focus before pinning (separate element from phoneScroll so tweens never conflict)
-  gsap.fromTo(".phone-stage",
-    { y: 40, scale: 0.94 },
-    {
-      y: 0,
-      scale: 1,
-      ease: "none",
-      scrollTrigger: {
-        trigger: "#showcase",
-        start: "top 95%",
-        end: "top top",
-        scrub: 0.6
-      }
-    }
-  );
-
-  // 4. Pinned 4-chapter scroll showcase with continuous 3D motion + crisp flip on each chapter
-  var scrubTl = gsap.timeline({
-    defaults: { ease: "sine.inOut" },
+  // 3. Single unified scrubbed ScrollTrigger timeline (Left -> Right -> Left -> Right + true 3D flips)
+  var master = gsap.timeline({
     scrollTrigger: {
       trigger: showcasePin,
       start: "top top",
-      end: "+=280%",
+      end: "+=320%",
       pin: true,
-      scrub: 0.85,
+      scrub: 0.55,
       anticipatePin: 1,
+      invalidateOnRefresh: true,
       onUpdate: function (self) {
-        if (scrollFill) {
-          gsap.set(scrollFill, { scaleX: self.progress });
-        }
-        var idx = Math.min(chapters.length - 1, Math.floor(self.progress * chapters.length));
-        if (idx !== current) {
-          flipTo(idx, idx > current ? 1 : -1);
-        }
+        if (scrollFill) gsap.set(scrollFill, { scaleX: self.progress });
+        var t = self.progress * 4.9;
+        var idx = t < 1.0 ? 0 : (t < 2.45 ? 1 : (t < 3.90 ? 2 : 3));
+        setTabActive(idx);
       }
     }
   });
 
-  pinST = scrubTl.scrollTrigger;
+  pinST = master.scrollTrigger;
 
-  // Continuous sculptural 3D sway, lift, and glow drift across the 4 chapters
-  scrubTl
-    .to(phoneScroll, { rotateY: -10, rotateX: 3.5, y: -6, scale: 1.015, duration: 1 })
-    .to(glow, { scale: 1.08, xPercent: -5, opacity: 1, duration: 1 }, "<")
-    .to(phoneScroll, { rotateY: 10, rotateX: -2.5, y: 4, scale: 1.02, duration: 1 })
-    .to(glow, { scale: 1.14, xPercent: 5, opacity: 0.92, duration: 1 }, "<")
-    .to(phoneScroll, { rotateY: -8, rotateX: 2.5, y: -4, scale: 1.015, duration: 1 })
-    .to(glow, { scale: 1.06, xPercent: -3, opacity: 1, duration: 1 }, "<")
-    .to(phoneScroll, { rotateY: 0, rotateX: 0, y: 0, scale: 1, duration: 1 })
-    .to(glow, { scale: 1, xPercent: 0, opacity: 0.86, duration: 1 }, "<");
+  // --- Chapter 1 Hold: t = 0.00 -> 0.55 (Phone on Left, Panel 1 on Right) ---
+  master.to({}, { duration: 0.55 }, 0);
 
-  // 5. Gentle mouse/trackpad parallax tilt on the handset itself
-  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    var tx = 0, ty = 0, cx = 0, cy = 0, raf = null;
-    function frame() {
-      cx += (tx - cx) * 0.08;
-      cy += (ty - cy) * 0.08;
-      phone.style.setProperty("--rx", (-cy * 5.5).toFixed(2) + "deg");
-      phone.style.setProperty("--ry", (cx * 7.5).toFixed(2) + "deg");
-      phone.style.setProperty("--gx", cx.toFixed(3));
-      if (Math.abs(tx - cx) > 0.001 || Math.abs(ty - cy) > 0.001) {
-        raf = requestAnimationFrame(frame);
-      } else {
-        raf = null;
-      }
-    }
-    function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  // --- Transition 1 -> 2: t = 0.55 -> 1.45 (Phone glides LEFT -> RIGHT + flips to Back face / Checklist) ---
+  master.to(panels[0], { opacity: 0, y: -28, pointerEvents: "none", duration: 0.32, ease: "power2.in" }, 0.55);
+  master.to(phoneTrack, { x: function () { return getShift(); }, duration: 0.90, ease: "power2.inOut" }, 0.55);
+  master.to(phone3d, { rotateY: 168, duration: 0.90, ease: "power2.inOut" }, 0.55);
+  master.to(phone3d, { y: -16, scale: 0.96, duration: 0.45, ease: "sine.out" }, 0.55);
+  master.to(phone3d, { y: 0, scale: 1, duration: 0.45, ease: "sine.in" }, 1.00);
+  master.fromTo(panels[1],
+    { opacity: 0, y: 32, pointerEvents: "none" },
+    { opacity: 1, y: 0, pointerEvents: "auto", duration: 0.38, ease: "power2.out" },
+    1.07
+  );
 
-    showcasePin.addEventListener("pointermove", function (e) {
-      var r = phone.getBoundingClientRect();
-      var dx = (e.clientX - (r.left + r.width / 2)) / (window.innerWidth / 2);
-      var dy = (e.clientY - (r.top + r.height / 2)) / (window.innerHeight / 2);
-      tx = Math.max(-1, Math.min(1, dx));
-      ty = Math.max(-1, Math.min(1, dy));
-      kick();
-    });
-    showcasePin.addEventListener("pointerleave", function () { tx = 0; ty = 0; kick(); });
-  }
+  // --- Chapter 2 Hold: t = 1.45 -> 2.00 (Phone on Right, Panel 2 on Left) ---
+  // Backstage swap on hidden Front face (Screen 1 -> Screen 3) while Front faces away at 168deg
+  master.to(shot0, { opacity: 0, duration: 0.001 }, 1.68);
+  master.to(shot2, { opacity: 1, duration: 0.001 }, 1.68);
 
-  // 6. Below-the-fold editorial reveals via ScrollTrigger
-  gsap.utils.toArray(".section .tile, .section .heading-lg, .section .lede, .download-card, #release-list, .footer-grid").forEach(function (el) {
-    gsap.from(el, {
+  // --- Transition 2 -> 3: t = 2.00 -> 2.90 (Phone glides RIGHT -> LEFT + flips to Front face / Finance) ---
+  master.to(panels[1], { opacity: 0, y: -28, pointerEvents: "none", duration: 0.32, ease: "power2.in" }, 2.00);
+  master.to(phoneTrack, { x: function () { return -getShift(); }, duration: 0.90, ease: "power2.inOut" }, 2.00);
+  master.to(phone3d, { rotateY: 372, duration: 0.90, ease: "power2.inOut" }, 2.00);
+  master.to(phone3d, { y: -16, scale: 0.96, duration: 0.45, ease: "sine.out" }, 2.00);
+  master.to(phone3d, { y: 0, scale: 1, duration: 0.45, ease: "sine.in" }, 2.45);
+  master.fromTo(panels[2],
+    { opacity: 0, y: 32, pointerEvents: "none" },
+    { opacity: 1, y: 0, pointerEvents: "auto", duration: 0.38, ease: "power2.out" },
+    2.52
+  );
+
+  // --- Chapter 3 Hold: t = 2.90 -> 3.45 (Phone on Left, Panel 3 on Right) ---
+  // Backstage swap on hidden Back face (Screen 2 -> Screen 4) while Back faces away at 372deg
+  master.to(shot1, { opacity: 0, duration: 0.001 }, 3.12);
+  master.to(shot3, { opacity: 1, duration: 0.001 }, 3.12);
+
+  // --- Transition 3 -> 4: t = 3.45 -> 4.35 (Phone glides LEFT -> RIGHT + flips to Back face / History) ---
+  master.to(panels[2], { opacity: 0, y: -28, pointerEvents: "none", duration: 0.32, ease: "power2.in" }, 3.45);
+  master.to(phoneTrack, { x: function () { return getShift(); }, duration: 0.90, ease: "power2.inOut" }, 3.45);
+  master.to(phone3d, { rotateY: 528, duration: 0.90, ease: "power2.inOut" }, 3.45);
+  master.to(phone3d, { y: -16, scale: 0.96, duration: 0.45, ease: "sine.out" }, 3.45);
+  master.to(phone3d, { y: 0, scale: 1, duration: 0.45, ease: "sine.in" }, 3.90);
+  master.fromTo(panels[3],
+    { opacity: 0, y: 32, pointerEvents: "none" },
+    { opacity: 1, y: 0, pointerEvents: "auto", duration: 0.38, ease: "power2.out" },
+    3.97
+  );
+
+  // --- Chapter 4 Hold: t = 4.35 -> 4.90 (Phone on Right, Panel 4 on Left) ---
+  master.to({}, { duration: 0.55 }, 4.35);
+
+  // 4. Below-the-fold editorial reveals via ScrollTrigger
+  gsap.utils.toArray(".section .tile, .section .heading-lg, .section .lede, .download-card, #release-list, .footer-grid").forEach(function (node) {
+    gsap.from(node, {
       y: 34,
       opacity: 0,
       duration: 0.85,
       ease: "power3.out",
       clearProps: "transform",
       scrollTrigger: {
-        trigger: el,
+        trigger: node,
         start: "top 88%",
         once: true
       }

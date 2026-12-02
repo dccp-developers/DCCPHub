@@ -77,44 +77,92 @@
     </div>
   </section>
 
-  <!-- Scroll-driven phone showcase (pinned via GSAP ScrollTrigger) -->
-  <section class="showcase" id="showcase" aria-label="DCCP Hub app preview">
+  <!-- Scroll-driven phone showcase (GSAP ScrollTrigger: left ↔ right glide + true 3D flip) -->
+  <section class="showcase" id="showcase" aria-label="DCCP Hub app features showcase">
     <div class="showcase-pin" id="showcase-pin">
-      <div class="glow" id="showcase-glow" aria-hidden="true"></div>
+      <div class="showcase-stage">
 
-      <div class="chapter-head" id="chapter-head" aria-live="polite">
-        <span class="chapter-index" id="chapter-index">01 / 04</span>
-        <h2 class="chapter-title" id="chapter-title">Academic standing</h2>
-        <p class="chapter-desc" id="chapter-desc">Term GWA, Dean's list and your degree checklist</p>
-      </div>
-
-      <div class="phone-stage">
-        <div class="phone-scroll" id="phone-scroll">
-          <div class="phone-flip" id="phone-flip">
-            <div class="phone" id="phone" role="group" aria-roledescription="carousel" aria-label="DCCP Hub app screens — scroll or click to flip" tabindex="0">
+        <!-- Moving & 3D-flipping Android phone -->
+        <div class="phone-track" id="phone-track">
+          <div class="glow" id="showcase-glow" aria-hidden="true"></div>
+          <div class="phone-3d" id="phone-3d" role="group" aria-roledescription="carousel" aria-label="DCCP Hub app screens — scroll or click to advance" tabindex="0">
+            <!-- Front face (0deg): Chapters 1 & 3 -->
+            <div class="phone-face face-front">
               <div class="screen">
-                <div class="flipper" id="flipper">
-                  <img class="shot is-active" src="assets/screens/grades-overview.jpg" width="640" height="1437" alt="DCCP Hub Grades screen showing term GWA, Dean's list and the degree checklist">
-                  <img class="shot" src="assets/screens/grades-checklist.jpg" width="640" height="1437" alt="Grades checklist by semester with retake attempts for each course">
-                  <img class="shot" src="assets/screens/tuition-finance.jpg" width="640" height="1437" alt="Tuition and finance screen with remaining balance and installment schedule">
-                  <img class="shot" src="assets/screens/tuition-history.jpg" width="640" height="1437" alt="Billing history by semester with statement of account PDFs">
-                </div>
-                <div class="glare" id="phone-glare" aria-hidden="true"></div>
+                <img class="shot is-active" id="shot-0" src="assets/screens/grades-overview.jpg" width="640" height="1437" alt="DCCP Hub Grades screen showing term GWA, Dean's list and the degree checklist">
+                <img class="shot" id="shot-2" src="assets/screens/tuition-finance.jpg" width="640" height="1437" alt="Tuition and finance screen with remaining balance and installment schedule">
+                <div class="glare" aria-hidden="true"></div>
+              </div>
+            </div>
+            <!-- Back face (180deg): Chapters 2 & 4 -->
+            <div class="phone-face face-back">
+              <div class="screen">
+                <img class="shot is-active" id="shot-1" src="assets/screens/grades-checklist.jpg" width="640" height="1437" alt="Grades checklist by semester with retake attempts for each course">
+                <img class="shot" id="shot-3" src="assets/screens/tuition-history.jpg" width="640" height="1437" alt="Billing history by semester with statement of account PDFs">
+                <div class="glare" aria-hidden="true"></div>
               </div>
             </div>
           </div>
         </div>
+
+        <!-- Chapter 1 spotlight (Right side, while phone is on Left) -->
+        <article class="chapter-panel slot-right is-active" data-chapter="0">
+          <span class="chapter-kicker">01 / 04 · Academic standing</span>
+          <h2 class="chapter-heading">Grades &amp; GWA <br>at a glance.</h2>
+          <p class="chapter-lead">See your term standing, overall GWA, and degree progress the moment you open DCCP Hub.</p>
+          <ul class="highlights">
+            <li><strong>Dean's list &amp; Term GWA</strong><span>Live 1.00–5.00 standing with enrolled units and attendance.</span></li>
+            <li><strong>Official PDF grade slip</strong><span>Preview, save, or share your term slip in one tap.</span></li>
+            <li><strong>What-If grade planner</strong><span>Estimate how upcoming finals move your GWA.</span></li>
+          </ul>
+        </article>
+
+        <!-- Chapter 2 spotlight (Left side, after phone glides Left → Right) -->
+        <article class="chapter-panel slot-left" data-chapter="1">
+          <span class="chapter-kicker">02 / 04 · Curriculum checklist</span>
+          <h2 class="chapter-heading">Every course &amp; <br>retake tracked.</h2>
+          <p class="chapter-lead">Follow every subject from first year to graduation with clear semester summaries.</p>
+          <ul class="highlights">
+            <li><strong>Done, enrolled &amp; left</strong><span>Instant counts across your entire degree checklist.</span></li>
+            <li><strong>Full attempt history</strong><span>Expand any subject to see past retakes and credited units.</span></li>
+            <li><strong>Year-level filters</strong><span>Jump straight to any academic year and semester GWA.</span></li>
+          </ul>
+        </article>
+
+        <!-- Chapter 3 spotlight (Right side, after phone glides Right → Left) -->
+        <article class="chapter-panel slot-right" data-chapter="2">
+          <span class="chapter-kicker">03 / 04 · Tuition &amp; finance</span>
+          <h2 class="chapter-heading">Clear balances, <br>zero guesswork.</h2>
+          <p class="chapter-lead">Check your remaining tuition balance, payment progress, and installment clearances anytime.</p>
+          <ul class="highlights">
+            <li><strong>Live payment progress</strong><span>Assessed fees, amount paid, and balance in one card.</span></li>
+            <li><strong>Installment schedule</strong><span>Track Prelim, Midterm, and Finals status as they clear.</span></li>
+            <li><strong>Statement of Account PDF</strong><span>View your SOA PDF or copy your Student Reference ID.</span></li>
+          </ul>
+        </article>
+
+        <!-- Chapter 4 spotlight (Left side, after phone glides Left → Right) -->
+        <article class="chapter-panel slot-left" data-chapter="3">
+          <span class="chapter-kicker">04 / 04 · Billing history</span>
+          <h2 class="chapter-heading">Every semester's <br>records in hand.</h2>
+          <p class="chapter-lead">Keep a complete archive of every billed semester, payment count, and downloadable SOA.</p>
+          <ul class="highlights">
+            <li><strong>Settled &amp; active terms</strong><span>Review total paid across all billed academic years.</span></li>
+            <li><strong>Fast online posting</strong><span>Payments reflect within one banking day with fee items.</span></li>
+            <li><strong>Direct to DCCP's server</strong><span>Locked to campus servers with one-tap Google Passkeys.</span></li>
+          </ul>
+        </article>
+
       </div>
 
       <div class="chapter-nav">
-        <div class="chapter-tabs" id="dots" role="tablist" aria-label="Choose app screen">
+        <div class="chapter-tabs" id="dots" role="tablist" aria-label="Choose app feature">
           <button type="button" class="chapter-tab is-active" role="tab" aria-selected="true">Grades</button>
           <button type="button" class="chapter-tab" role="tab" aria-selected="false">Checklist</button>
           <button type="button" class="chapter-tab" role="tab" aria-selected="false">Finance</button>
           <button type="button" class="chapter-tab" role="tab" aria-selected="false">History</button>
         </div>
         <div class="scroll-track" aria-hidden="true"><span class="scroll-fill" id="scroll-fill"></span></div>
-        <span class="scroll-hint caption" id="scroll-hint">Scroll to flip through screens</span>
       </div>
     </div>
   </section>
