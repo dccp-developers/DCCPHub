@@ -30,6 +30,7 @@ It is the same KoAkademy Mobile app, locked to DCCP's own campus server and bran
 | [`res-overlay/`](./res-overlay/) | DCCP launcher icon resources that override the upstream defaults. See [`res-overlay/README.md`](./res-overlay/README.md). |
 | [`.github/workflows/release.yml`](./.github/workflows/release.yml) | Automated sync and release workflow. It is a thin caller of KoAkademy's central workflow. |
 | [`.github/workflows/validate-brand.yml`](./.github/workflows/validate-brand.yml) | Checks branding values and icon XML on every push and pull request. |
+| [`site/`](./site/) | Static landing page where students download the app. Deployed to GitHub Pages by [`pages.yml`](./.github/workflows/pages.yml). |
 
 ---
 
@@ -82,6 +83,12 @@ gh api repos/dccp-developers/DCCPHub/dispatches \
   -f event_type=upstream-release \
   -f 'client_payload[tag]=v0.2'
 ```
+
+---
+
+## Landing page
+
+The download site lives in [`site/`](./site/) and is published at **https://dccp-developers.github.io/DCCPHub/**. It reads the latest GitHub Release in the browser, so its APK and AAB links update on their own after every automated build. Editing anything in `site/` redeploys it.
 
 ---
 

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DCCP Hub — The official Android app of Data Center College of the Philippines</title>
+  <meta name="description" content="DCCP Hub is the official Android app of Data Center College of the Philippines of Baguio City, Inc. Class schedules, grades, enrollment and passkey sign-in. Download the signed APK from GitHub.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="DCCP Hub — Your campus. Always in hand.">
+  <meta property="og:description" content="The official Android app of Data Center College of the Philippines of Baguio City, Inc.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Shared SVG symbols -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-android" viewBox="0 0 24 24"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4483-.9993.9993-.9993c.5511 0 .9993.4483.9993.9993.0001.5511-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4483.9993.9993 0 .5511-.4483.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.2439 13.8533 7.8508 12 7.8508s-3.5902.3931-5.1367 1.0989L4.841 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3435-4.1021-2.6892-7.5743-6.1185-9.4396"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10.5" width="16" height="10" rx="3"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.5" r="1.2"/></symbol>
+  <symbol id="i-passkey" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6 1.2 0 2.3.3 3.2.7"/><circle cx="18" cy="15" r="2.5"/><path d="M18 17.5V22l1.5-1.2L18 19.6"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4.5h-4.5"/></symbol>
+  <symbol id="i-schedule" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M12 4.5 22 9.5l-10 5-10-5 10-5Z"/><path d="M6 12v4.5c0 1.6 2.7 3 6 3s6-1.4 6-3V12"/><path d="M22 9.5v6"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.2-2.5 3.9"/><circle cx="12" cy="17" r=".6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 20 6v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+  <symbol id="launcher" viewBox="0 0 108 108">
+    <rect width="108" height="108" fill="#1b6b4a"/>
+    <path fill="#fff" fill-opacity="0.1" d="M-12,-12 L68,-12 L-12,68 Z"/>
+    <path fill="#000" fill-opacity="0.09" d="M120,120 L40,120 L120,40 Z"/>
+    <circle cx="54" cy="54" r="31" fill="none" stroke="#fff" stroke-opacity="0.25" stroke-width="1.8"/>
+    <path fill="#fff" d="M54,32 L78,43.5 L54,55 L30,43.5 Z"/>
+    <path fill="#fff" fill-opacity="0.92" d="M40,50.5 L54,57.2 L68,50.5 L68,60.5 C68,64.8 61.8,68 54,68 C46.2,68 40,64.8 40,60.5 Z"/>
+    <path fill="none" stroke="#fde68a" stroke-width="2.4" stroke-linecap="round" d="M73.5,46 L73.5,60"/>
+    <circle cx="73.5" cy="64" r="2.5" fill="#fde68a"/>
+    <path fill="none" stroke="#fff" stroke-opacity="0.7" stroke-width="2.2" stroke-linecap="round" d="M41,74.5 L67,74.5"/>
+  </symbol>
+</svg>
+
+<!-- Floating nav -->
+<header class="nav">
+  <div class="nav-inner">
+    <a class="wordmark" href="#top" aria-label="DCCP Hub home"><span class="monogram" aria-hidden="true">DCCP</span>DCCP Hub</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a class="plain" href="#features">Features</a>
+      <a class="plain" href="#install">Install</a>
+      <a class="plain" href="#releases">Releases</a>
+      <a class="pill compact" href="https://github.com/dccp-developers/DCCPHub/releases/latest" data-apk>
+        <svg aria-hidden="true"><use href="#i-android"/></svg>Download APK
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap">
+      <h1 class="display">Your campus.<br>Always in hand.</h1>
+
+      <div class="hero-cta">
+        <a class="pill" href="https://github.com/dccp-developers/DCCPHub/releases/latest" data-apk>
+          <svg aria-hidden="true"><use href="#i-android"/></svg>Download for Android
+        </a>
+        <p class="caption" style="margin:0">
+          <a href="https://github.com/dccp-developers/DCCPHub/releases">View GitHub Releases · Signed .apk &amp; .aab</a>
+        </p>
+      </div>
+
+      <div class="stage">
+        <div class="glow" aria-hidden="true"></div>
+        <div class="phone" role="img" aria-label="DCCP Hub app on an Android phone showing Class Schedule, Grades, Enrollment and Passkeys">
+          <div class="screen">
+            <div class="status"><span>9:41</span><span>5G&nbsp;&nbsp;100%</span></div>
+            <div class="app-head">
+              <svg class="app-icon" viewBox="0 0 108 108" aria-hidden="true"><use href="#launcher"/></svg>
+              <div><small>Good morning</small><strong>DCCP Hub</strong></div>
+            </div>
+            <div class="module blue grow-2"><span class="badge">Class Schedule</span><h4>Next class<br>in 40 minutes</h4><p>Room 204 · Sample data</p></div>
+            <div class="row-2">
+              <div class="module deep"><span class="badge">Grades</span><h4>View your<br>grades</h4></div>
+              <div class="module pine"><span class="badge">Enrollment</span><h4>Enroll<br>online</h4></div>
+            </div>
+            <div class="module sky" style="flex:0.7"><span class="badge">Passkeys</span><h4>Sign in with<br>one tap</h4></div>
+            <div class="home-bar"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Built for DCCP -->
+  <section class="section" id="features">
+    <div class="wrap center">
+      <div class="tile launcher" role="img" aria-label="DCCP Hub app icon"><svg viewBox="0 0 108 108" aria-hidden="true"><use href="#launcher"/></svg></div>
+      <h2 class="heading-lg">Built for DCCP</h2>
+      <p class="lede">The official Android app of Data Center College of the Philippines of Baguio City, Inc. — powered by KoAkademy Mobile.</p>
+
+      <div class="cards" style="text-align:left">
+        <article class="card">
+          <span class="mini"><svg aria-hidden="true"><use href="#i-lock"/></svg></span>
+          <h3 class="heading-sm">Locked to DCCP</h3>
+          <p>Connects only to DCCP's own campus server, so you always sign in to the right place.</p>
+        </article>
+        <article class="card">
+          <span class="mini"><svg aria-hidden="true"><use href="#i-passkey"/></svg></span>
+          <h3 class="heading-sm">One-tap Passkeys</h3>
+          <p>Passwordless sign-in with Google Passkeys and verified HTTPS App Links.</p>
+        </article>
+        <article class="card">
+          <span class="mini"><svg aria-hidden="true"><use href="#i-refresh"/></svg></span>
+          <h3 class="heading-sm">Always current</h3>
+          <p>Every new KoAkademy Mobile release is built and published here automatically as a signed update.</p>
+        </article>
+        <article class="card">
+          <span class="mini"><svg aria-hidden="true"><use href="#i-schedule"/></svg></span>
+          <h3 class="heading-sm">Schedule &amp; grades</h3>
+          <p>Check your class schedule and grades from your phone, wherever you are on campus.</p>
+        </article>
+        <article class="card">
+          <span class="mini"><svg aria-hidden="true"><use href="#i-cap"/></svg></span>
+          <h3 class="heading-sm">Enrollment</h3>
+          <p>Follow your enrollment and student records without lining up at the counter.</p>
+        </article>
+        <article class="card">
+          <span class="mini"><svg aria-hidden="true"><use href="#i-help"/></svg></span>
+          <h3 class="heading-sm">Registrar &amp; IT help</h3>
+          <p>Reach the Registrar and IT helpdesk straight from the sign-in and support screens.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Download -->
+  <section class="section" id="download">
+    <div class="wrap">
+      <div class="download-card">
+        <div class="tile" style="margin-bottom:40px"><svg class="solid" aria-hidden="true"><use href="#i-android"/></svg></div>
+        <h2 class="heading">Get DCCP Hub for Android</h2>
+        <div class="version" data-version>Latest release on GitHub</div>
+        <div class="dl-actions">
+          <a class="pill" href="https://github.com/dccp-developers/DCCPHub/releases/latest" data-apk>
+            <svg aria-hidden="true"><use href="#i-android"/></svg>Download APK
+          </a>
+        </div>
+        <p class="caption">
+          <a href="https://github.com/dccp-developers/DCCPHub/releases/latest" data-aab>Play Store bundle (.aab)</a>
+          &nbsp;·&nbsp;
+          <a href="https://github.com/dccp-developers/DCCPHub/releases">All releases</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Install steps -->
+  <section class="section" id="install">
+    <div class="wrap center">
+      <div class="tile"><svg aria-hidden="true"><use href="#i-shield"/></svg></div>
+      <h2 class="heading-lg">Install in 3 steps</h2>
+      <ol class="steps" style="text-align:left">
+        <li><span class="n">1</span><div><h3>Download the APK</h3><p>Tap <strong style="font-weight:500">Download APK</strong> above on your Android phone and open the file when it finishes.</p></div></li>
+        <li><span class="n">2</span><div><h3>Allow the install</h3><p>If Android asks, allow installs from your browser or file manager. You can turn this off again afterwards.</p></div></li>
+        <li><span class="n">3</span><div><h3>Sign in</h3><p>Open DCCP Hub and sign in with your DCCP account. The app already points to DCCP's campus server.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Release history -->
+  <section class="section" id="releases">
+    <div class="wrap center">
+      <h2 class="heading-lg">Release history</h2>
+      <ul class="releases" id="release-list" style="text-align:left">
+        <li class="empty"><span>Loading releases…</span></li>
+      </ul>
+      <noscript><p class="caption">Enable JavaScript to see the release list, or visit <a href="https://github.com/dccp-developers/DCCPHub/releases">GitHub Releases</a>.</p></noscript>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <div class="wordmark" style="margin-bottom:20px"><span class="monogram" aria-hidden="true">DCCP</span>DCCP Hub</div>
+      <p class="name">Data Center College of the Philippines of Baguio City, Inc.</p>
+      <p>Baguio City, Philippines</p>
+    </div>
+    <div class="footer-col">
+      <h5>Support</h5>
+      <a href="https://www.dccp.edu.ph" rel="noopener">Registrar &amp; IT Helpdesk</a>
+      <a href="https://www.dccp.edu.ph" rel="noopener">DCCP website</a>
+    </div>
+    <div class="footer-col">
+      <h5>Downloads</h5>
+      <a href="https://github.com/dccp-developers/DCCPHub/releases/latest" data-apk>Latest APK</a>
+      <a href="https://github.com/dccp-developers/DCCPHub/releases">GitHub Releases</a>
+    </div>
+    <div class="footer-col">
+      <h5>Project</h5>
+      <a href="https://github.com/dccp-developers/DCCPHub" rel="noopener">Source on GitHub</a>
+      <a href="https://github.com/koamishin/koakademy-mobile" rel="noopener">KoAkademy Mobile</a>
+    </div>
+  </div>
+  <div class="footer-base caption">
+    <span>© <span id="year">2026</span> Data Center College of the Philippines of Baguio City, Inc.</span>
+    <span>Powered by KoAkademy Mobile · <span data-version-short></span></span>
+  </div>
+</footer>
+
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+<script src="app.js" defer></script>
+</body>
+</html>
