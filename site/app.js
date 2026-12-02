@@ -75,3 +75,58 @@
     })
     .catch(function () { /* keep static fallback links */ });
 })();
+
+// ---------- Motion: pointer tilt on the phone + scroll reveal ----------
+(function () {
+  "use strict";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Scroll reveal
+  var targets = document.querySelectorAll(
+    ".section .tile, .section .heading-lg, .section .lede, .cards .card, .download-card, .steps li, #release-list, .footer-grid"
+  );
+  Array.prototype.forEach.call(targets, function (n, i) {
+    n.classList.add("reveal");
+    if (n.classList.contains("card") || n.tagName === "LI") n.style.setProperty("--d", ((i % 3) * 0.09) + "s");
+  });
+  if (reduce || !("IntersectionObserver" in window)) {
+    Array.prototype.forEach.call(targets, function (n) { n.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    Array.prototype.forEach.call(targets, function (n) { io.observe(n); });
+  }
+
+  // Pointer tilt (mouse/trackpad only)
+  var phone = document.getElementById("phone");
+  var hero = document.querySelector(".hero");
+  if (!phone || !hero || reduce) return;
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+  var tx = 0, ty = 0, cx = 0, cy = 0, raf = null;
+
+  function frame() {
+    cx += (tx - cx) * 0.08;
+    cy += (ty - cy) * 0.08;
+    phone.style.setProperty("--rx", (-cy * 7).toFixed(2) + "deg");
+    phone.style.setProperty("--ry", (cx * 9).toFixed(2) + "deg");
+    phone.style.setProperty("--gx", cx.toFixed(3));
+    if (Math.abs(tx - cx) > 0.001 || Math.abs(ty - cy) > 0.001) {
+      raf = requestAnimationFrame(frame);
+    } else { raf = null; }
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+
+  hero.addEventListener("pointermove", function (e) {
+    var r = phone.getBoundingClientRect();
+    var dx = (e.clientX - (r.left + r.width / 2)) / (window.innerWidth / 2);
+    var dy = (e.clientY - (r.top + r.height / 2)) / (window.innerHeight / 2);
+    tx = Math.max(-1, Math.min(1, dx));
+    ty = Math.max(-1, Math.min(1, dy));
+    kick();
+  });
+  hero.addEventListener("pointerleave", function () { tx = 0; ty = 0; kick(); });
+})();

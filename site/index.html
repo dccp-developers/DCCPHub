@@ -9,10 +9,13 @@
   <meta property="og:title" content="DCCP Hub — Your campus. Always in hand.">
   <meta property="og:description" content="The official Android app of Data Center College of the Philippines of Baguio City, Inc.">
   <meta property="og:type" content="website">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <meta property="og:image" content="https://dccp-developers.github.io/DCCPHub/assets/dccp-logo@2x.png">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/dccp-logo@2x.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add("js");</script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -43,7 +46,7 @@
 <!-- Floating nav -->
 <header class="nav">
   <div class="nav-inner">
-    <a class="wordmark" href="#top" aria-label="DCCP Hub home"><span class="monogram" aria-hidden="true">DCCP</span>DCCP Hub</a>
+    <a class="wordmark" href="#top" aria-label="DCCP Hub home"><img class="logo-sm" src="assets/dccp-logo.png" srcset="assets/dccp-logo.png 1x, assets/dccp-logo@2x.png 2x" width="36" height="36" alt="">DCCP Hub</a>
     <nav class="nav-links" aria-label="Primary">
       <a class="plain" href="#features">Features</a>
       <a class="plain" href="#install">Install</a>
@@ -73,20 +76,25 @@
 
       <div class="stage">
         <div class="glow" aria-hidden="true"></div>
-        <div class="phone" role="img" aria-label="DCCP Hub app on an Android phone showing Class Schedule, Grades, Enrollment and Passkeys">
-          <div class="screen">
-            <div class="status"><span>9:41</span><span>5G&nbsp;&nbsp;100%</span></div>
-            <div class="app-head">
-              <svg class="app-icon" viewBox="0 0 108 108" aria-hidden="true"><use href="#launcher"/></svg>
-              <div><small>Good morning</small><strong>DCCP Hub</strong></div>
+        <div class="phone-rise">
+          <div class="phone-float">
+            <div class="phone" id="phone" role="img" aria-label="DCCP Hub app on an Android phone showing Class Schedule, Grades, Enrollment and Passkeys">
+              <div class="screen">
+                <div class="status"><span>9:41</span><span>5G&nbsp;&nbsp;100%</span></div>
+                <div class="app-head">
+                  <span class="app-icon"><img src="assets/dccp-logo.png" srcset="assets/dccp-logo.png 1x, assets/dccp-logo@2x.png 2x" width="44" height="44" alt=""></span>
+                  <div><small>Good morning</small><strong>DCCP Hub</strong></div>
+                </div>
+                <div class="module blue grow-2"><span class="badge">Class Schedule</span><h4>Next class<br>in 40 minutes</h4><p>Room 204 · Sample data</p></div>
+                <div class="row-2">
+                  <div class="module deep"><span class="badge">Grades</span><h4>View your<br>grades</h4></div>
+                  <div class="module pine"><span class="badge">Enrollment</span><h4>Enroll<br>online</h4></div>
+                </div>
+                <div class="module sky" style="flex:0.7"><i class="ping" aria-hidden="true"></i><span class="badge">Passkeys</span><h4>Sign in with<br>one tap</h4></div>
+                <div class="home-bar"></div>
+                <div class="glare" aria-hidden="true"></div>
+              </div>
             </div>
-            <div class="module blue grow-2"><span class="badge">Class Schedule</span><h4>Next class<br>in 40 minutes</h4><p>Room 204 · Sample data</p></div>
-            <div class="row-2">
-              <div class="module deep"><span class="badge">Grades</span><h4>View your<br>grades</h4></div>
-              <div class="module pine"><span class="badge">Enrollment</span><h4>Enroll<br>online</h4></div>
-            </div>
-            <div class="module sky" style="flex:0.7"><span class="badge">Passkeys</span><h4>Sign in with<br>one tap</h4></div>
-            <div class="home-bar"></div>
           </div>
         </div>
       </div>
@@ -96,7 +104,7 @@
   <!-- Built for DCCP -->
   <section class="section" id="features">
     <div class="wrap center">
-      <div class="tile launcher" role="img" aria-label="DCCP Hub app icon"><svg viewBox="0 0 108 108" aria-hidden="true"><use href="#launcher"/></svg></div>
+      <div class="tile seal reveal"><img src="assets/dccp-logo@2x.png" width="84" height="84" alt="Official seal of Data Center College of the Philippines"></div>
       <h2 class="heading-lg">Built for DCCP</h2>
       <p class="lede">The official Android app of Data Center College of the Philippines of Baguio City, Inc. — powered by KoAkademy Mobile.</p>
 
@@ -184,7 +192,7 @@
 <footer class="footer">
   <div class="footer-grid">
     <div class="footer-col">
-      <div class="wordmark" style="margin-bottom:20px"><span class="monogram" aria-hidden="true">DCCP</span>DCCP Hub</div>
+      <div class="wordmark" style="margin-bottom:20px"><img class="logo-sm" src="assets/dccp-logo.png" srcset="assets/dccp-logo.png 1x, assets/dccp-logo@2x.png 2x" width="36" height="36" alt="">DCCP Hub</div>
       <p class="name">Data Center College of the Philippines of Baguio City, Inc.</p>
       <p>Baguio City, Philippines</p>
     </div>
