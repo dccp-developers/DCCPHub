@@ -1,6 +1,6 @@
 # DCCP Hub — Official Mobile App of Data Center College of the Philippines
 
-**DCCP Hub** is the white-label Android build of **[KoAkademy Mobile](https://github.com/koamishin/koakademy-mobile)** for **Data Center College of the Philippines of Baguio City, Inc. (DCCP)**.
+**DCCP Hub** is the white-label build (currently **Beta Access on Android**; iOS and Windows coming soon) of **[KoAkademy Mobile](https://github.com/koamishin/koakademy-mobile)** for **Data Center College of the Philippines of Baguio City, Inc. (DCCP)**.
 
 It is the same KoAkademy Mobile app, locked to DCCP's own campus server and branded with DCCP's name, colors, and launcher icon. This repository holds only DCCP's branding configuration and CI workflows. **It contains no KoAkademy Kotlin source code and is not a fork of it.** GitHub Actions pulls the upstream source and applies DCCP branding at build time.
 

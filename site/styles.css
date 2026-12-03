@@ -568,3 +568,15 @@ img, svg { display: block; max-width: 100%; }
 .faq-list details p { margin: 16px 0 0; max-width: 700px; font-size: 17px; line-height: 1.5; color: var(--color-graphite); }
 @media (max-width: 1000px) { .seo-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 640px) { .seo-grid { grid-template-columns: 1fr; margin-top: 40px; } .faq-list { margin-top: 36px; } }
+/* ---------- Beta badge + coming-soon platforms ---------- */
+.beta-badge { display: inline-block; vertical-align: middle; margin-left: 8px; padding: 4px 10px; border-radius: 30px; background: var(--color-baguio-pine); color: #fff; font-size: 0.78em; font-weight: 500; letter-spacing: 0.08em; line-height: 1.2; }
+.beta-badge.big { display: block; width: max-content; margin: 0 auto 20px; padding: 6px 14px; font-size: 13px; text-transform: uppercase; }
+.platform-soon { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.soon-chip { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border: 1px dashed var(--color-linen); border-radius: 30px; color: var(--color-stone); font-size: 14px; line-height: 1; cursor: default; user-select: none; }
+.soon-chip svg { width: 15px; height: 15px; fill: currentColor; }
+.soon-chip em { font-style: normal; padding: 3px 8px; border-radius: 20px; background: var(--color-vellum-gray); color: var(--color-graphite); font-size: 12px; }
+.dl-soon { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-top: 28px; }
+.soon-card { display: flex; align-items: center; gap: 14px; padding: 14px 22px; border: 1px dashed var(--color-linen); border-radius: 22px; color: var(--color-stone); text-align: left; opacity: 0.9; }
+.soon-card svg { width: 26px; height: 26px; fill: currentColor; flex: none; }
+.soon-card strong { display: block; font-weight: 500; color: var(--color-graphite); }
+.soon-card span { font-size: 13px; }
