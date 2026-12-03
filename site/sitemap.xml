@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://dccp-developers.github.io/DCCPHub/</loc>
+    <loc>https://hub.dccp.edu.ph/</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <image:image><image:loc>https://dccp-developers.github.io/DCCPHub/assets/og-image.png</image:loc><image:title>DCCP Portal Mobile App - DCCP Hub for Android</image:title></image:image>
-    <image:image><image:loc>https://dccp-developers.github.io/DCCPHub/assets/screens/grades-overview.jpg</image:loc><image:title>DCCP Hub grades and GWA screen</image:title></image:image>
-    <image:image><image:loc>https://dccp-developers.github.io/DCCPHub/assets/screens/tuition-finance.jpg</image:loc><image:title>DCCP Hub tuition and finance screen</image:title></image:image>
+    <image:image><image:loc>https://hub.dccp.edu.ph/assets/og-image.png</image:loc><image:title>DCCP Portal Mobile App - DCCP Hub for Android</image:title></image:image>
+    <image:image><image:loc>https://hub.dccp.edu.ph/assets/screens/grades-overview.jpg</image:loc><image:title>DCCP Hub grades and GWA screen</image:title></image:image>
+    <image:image><image:loc>https://hub.dccp.edu.ph/assets/screens/tuition-finance.jpg</image:loc><image:title>DCCP Hub tuition and finance screen</image:title></image:image>
   </url>
 </urlset>

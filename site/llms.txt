@@ -9,7 +9,7 @@
 - Passkey sign-in
 
 ## Links
-- [Landing page](https://dccp-developers.github.io/DCCPHub/): overview, screenshots and FAQ
+- [Landing page](https://hub.dccp.edu.ph/): overview, screenshots and FAQ
 - [Download the latest APK](https://github.com/dccp-developers/DCCPHub/releases/latest)
 - [All releases](https://github.com/dccp-developers/DCCPHub/releases)
 - [DCCP website](https://www.dccp.edu.ph)

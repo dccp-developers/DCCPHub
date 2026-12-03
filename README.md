@@ -89,7 +89,7 @@ gh api repos/dccp-developers/DCCPHub/dispatches \
 
 ## Landing page
 
-The download site lives in [`site/`](./site/) and is published at **https://dccp-developers.github.io/DCCPHub/**. It reads the latest GitHub Release in the browser, so its APK and AAB links update on their own after every automated build. Editing anything in `site/` redeploys it.
+The download site lives in [`site/`](./site/) and is published at **https://hub.dccp.edu.ph/**. It reads the latest GitHub Release in the browser, so its APK and AAB links update on their own after every automated build. Editing anything in `site/` redeploys it.
 
 ---
 
@@ -200,7 +200,7 @@ Download the finished `.apk` and `.aab` from the **Releases** page.
 
 ## Search visibility (SEO)
 
-The landing page at <https://dccp-developers.github.io/DCCPHub/> is optimized so students searching for "DCCP portal", "DCCP portal app" or "DCCP mobile app" find the app.
+The landing page at <https://hub.dccp.edu.ph/> is optimized so students searching for "DCCP portal", "DCCP portal app" or "DCCP mobile app" find the app.
 
 - `site/index.html` has the title, description, canonical URL, Open Graph and Twitter cards, plus JSON-LD (`MobileApplication`, `CollegeOrUniversity`, `WebSite`, `FAQPage`) and a visible FAQ.
 - `site/sitemap.xml`, `site/robots.txt`, `site/site.webmanifest` and `site/llms.txt` are published with the page.
@@ -208,10 +208,10 @@ The landing page at <https://dccp-developers.github.io/DCCPHub/> is optimized so
 
 **One-time steps for the school or maintainers** (these need a Google/Bing account, so they cannot be automated):
 
-1. Add `https://dccp-developers.github.io/DCCPHub/` as a URL-prefix property in [Google Search Console](https://search.google.com/search-console) and verify it (paste the `google-site-verification` tag into the marked spot in `site/index.html`).
-2. Submit `https://dccp-developers.github.io/DCCPHub/sitemap.xml` and use **URL Inspection → Request indexing**. Repeat in [Bing Webmaster Tools](https://www.bing.com/webmasters).
+1. Add `https://hub.dccp.edu.ph/` as a property (a Domain property for `dccp.edu.ph` also works via DNS TXT) in [Google Search Console](https://search.google.com/search-console) and verify it (paste the `google-site-verification` tag into the marked spot in `site/index.html`).
+2. Submit `https://hub.dccp.edu.ph/sitemap.xml` and use **URL Inspection → Request indexing**. Repeat in [Bing Webmaster Tools](https://www.bing.com/webmasters).
 3. Link to the page from `www.dccp.edu.ph` and the DCCP social pages. Links from the school's own site are the strongest ranking signal for "DCCP portal".
-4. Optional: a custom domain such as `app.dccp.edu.ph` (GitHub Pages → Settings → Custom domain) lets `robots.txt` and the sitemap live at the domain root and builds the school's brand authority. Update the canonical URLs in `site/` if you do this.
+4. The site runs on the custom domain **hub.dccp.edu.ph** (site/CNAME), so obots.txt and the sitemap sit at the domain root. If the domain ever changes, update the canonical URLs in site/ and README.md.
 
 ---
 ## Troubleshooting
