@@ -46,6 +46,8 @@ jobs:
           if [ -n "$VERSION" ]; then
             sed -i -E "s#(\"softwareVersion\": \")[^\"]*(\")#\1${VERSION}\2#" site/index.html
           fi
+          # Cache-bust CSS/JS so visitors never get a stale copy from the CDN
+          sed -i -E "s#(styles\.css|app\.js)\?v=[A-Za-z0-9]*#\1?v=${GITHUB_SHA::8}#g" site/index.html
           echo "Stamped version='${VERSION:-unchanged}' date=${TODAY}"
 
       - uses: actions/upload-pages-artifact@v3
