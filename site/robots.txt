@@ -1,0 +1,5 @@
+# Note: crawlers only read robots.txt at a domain root. Mirror this file at the root if you add a custom domain.
+User-agent: *
+Allow: /
+
+Sitemap: https://dccp-developers.github.io/DCCPHub/sitemap.xml

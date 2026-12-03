@@ -3,13 +3,174 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DCCP Hub — The official Android app of Data Center College of the Philippines</title>
-  <meta name="description" content="DCCP Hub is the official Android app of Data Center College of the Philippines of Baguio City, Inc. Class schedules, grades, enrollment and passkey sign-in. Download the signed APK from GitHub.">
+  <title>DCCP Portal Mobile App — DCCP Hub for Android | Data Center College of the Philippines</title>
+  <meta name="description" content="DCCP Hub is the official DCCP portal mobile app for Android. Students of Data Center College of the Philippines of Baguio City, Inc. check grades, tuition balance, class schedule and enrollment. Free APK download.">
+  <meta name="keywords" content="DCCP portal, DCCP portal app, DCCP student portal, DCCP mobile app, DCCP Hub, Data Center College of the Philippines, DCCP Baguio, DCCP grades, DCCP tuition, DCCP enrollment, KoAkademy Mobile, DCCP Android app">
+  <meta name="author" content="Data Center College of the Philippines of Baguio City, Inc.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#ffffff">
-  <meta property="og:title" content="DCCP Hub — Your campus. Always in hand.">
-  <meta property="og:description" content="The official Android app of Data Center College of the Philippines of Baguio City, Inc.">
+  <meta name="application-name" content="DCCP Hub">
+  <meta name="apple-mobile-web-app-title" content="DCCP Hub">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="canonical" href="https://dccp-developers.github.io/DCCPHub/">
+  <link rel="alternate" hreflang="en-PH" href="https://dccp-developers.github.io/DCCPHub/">
+  <link rel="alternate" hreflang="x-default" href="https://dccp-developers.github.io/DCCPHub/">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="sitemap.xml">
+  <meta property="og:site_name" content="DCCP Hub">
+  <meta property="og:locale" content="en_PH">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://dccp-developers.github.io/DCCPHub/assets/dccp-logo@2x.png">
+  <meta property="og:url" content="https://dccp-developers.github.io/DCCPHub/">
+  <meta property="og:title" content="DCCP Portal Mobile App — DCCP Hub for Android">
+  <meta property="og:description" content="The official DCCP portal mobile app: grades, tuition, schedule and enrollment for Data Center College of the Philippines of Baguio City, Inc.">
+  <meta property="og:image" content="https://dccp-developers.github.io/DCCPHub/assets/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="DCCP Hub, the DCCP portal mobile app for Android, showing grades and tuition screens">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DCCP Portal Mobile App — DCCP Hub for Android">
+  <meta name="twitter:description" content="Grades, tuition, schedule and enrollment for DCCP students, in one Android app.">
+  <meta name="twitter:image" content="https://dccp-developers.github.io/DCCPHub/assets/og-image.png">
+  <meta name="twitter:image:alt" content="DCCP Hub, the DCCP portal mobile app for Android">
+  <!-- Search Console: add your verification tag here, e.g. <meta name="google-site-verification" content="..."> -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://dccp-developers.github.io/DCCPHub/#website",
+      "url": "https://dccp-developers.github.io/DCCPHub/",
+      "name": "DCCP Hub",
+      "alternateName": [
+        "DCCP Portal App",
+        "DCCP Mobile App",
+        "DCCP Student Portal App"
+      ],
+      "inLanguage": "en-PH",
+      "publisher": {
+        "@id": "https://dccp-developers.github.io/DCCPHub/#org"
+      }
+    },
+    {
+      "@type": "CollegeOrUniversity",
+      "@id": "https://dccp-developers.github.io/DCCPHub/#org",
+      "name": "Data Center College of the Philippines of Baguio City, Inc.",
+      "alternateName": [
+        "DCCP",
+        "Data Center College of the Philippines",
+        "DCCP Baguio"
+      ],
+      "url": "https://www.dccp.edu.ph",
+      "logo": "https://dccp-developers.github.io/DCCPHub/assets/dccp-logo@2x.png",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Baguio City",
+        "addressCountry": "PH"
+      }
+    },
+    {
+      "@type": "MobileApplication",
+      "@id": "https://dccp-developers.github.io/DCCPHub/#app",
+      "name": "DCCP Hub",
+      "alternateName": [
+        "DCCP Portal App",
+        "DCCP Mobile Portal"
+      ],
+      "description": "DCCP Hub is the official DCCP portal mobile app for Android. Students of Data Center College of the Philippines of Baguio City, Inc. check grades, tuition balance, class schedule and enrollment. Free APK download.",
+      "url": "https://dccp-developers.github.io/DCCPHub/",
+      "operatingSystem": "Android",
+      "applicationCategory": "EducationalApplication",
+      "inLanguage": "en-PH",
+      "softwareVersion": "1.0.0",
+      "downloadUrl": "https://github.com/dccp-developers/DCCPHub/releases/latest",
+      "installUrl": "https://github.com/dccp-developers/DCCPHub/releases/latest",
+      "image": "https://dccp-developers.github.io/DCCPHub/assets/og-image.png",
+      "screenshot": [
+        "https://dccp-developers.github.io/DCCPHub/assets/screens/grades-overview.jpg",
+        "https://dccp-developers.github.io/DCCPHub/assets/screens/grades-checklist.jpg",
+        "https://dccp-developers.github.io/DCCPHub/assets/screens/tuition-finance.jpg",
+        "https://dccp-developers.github.io/DCCPHub/assets/screens/tuition-history.jpg"
+      ],
+      "featureList": [
+        "Grades and term GWA",
+        "Degree checklist and retakes",
+        "Tuition balance and installment schedule",
+        "Statement of Account PDF",
+        "Class schedule",
+        "Enrollment",
+        "Passkey sign-in"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "PHP"
+      },
+      "publisher": {
+        "@id": "https://dccp-developers.github.io/DCCPHub/#org"
+      },
+      "author": {
+        "@id": "https://dccp-developers.github.io/DCCPHub/#org"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://dccp-developers.github.io/DCCPHub/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is there a DCCP portal mobile app?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. DCCP Hub is the official mobile app of the DCCP student portal for Data Center College of the Philippines of Baguio City, Inc. It is free and available for Android."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I download the DCCP portal app?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Open this page on your Android phone, tap Download APK and open the file when it finishes. The app is a signed APK published on GitHub Releases and updates automatically appear there whenever a new version is built."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What can I do in the DCCP Hub app?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check your grades and term GWA, track your degree checklist and retakes, view your tuition balance and installment schedule, download your Statement of Account, see your class schedule, and handle enrollment, all from your phone."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is DCCP Hub the official DCCP app?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. DCCP Hub is the DCCP-branded build of KoAkademy Mobile, locked to DCCP’s own campus server so you only ever sign in to the real DCCP portal."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I sign in to the DCCP Hub app?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sign in with your DCCP account. Passkeys are supported, so you can sign in with your fingerprint, face or screen lock instead of typing a password."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is DCCP Hub available on iPhone or the Play Store?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "DCCP Hub is currently distributed as an Android app (APK) from GitHub Releases. An iPhone version is not available yet."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
   <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="assets/dccp-logo@2x.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -64,7 +225,8 @@
   <!-- Hero -->
   <section class="hero">
     <div class="wrap">
-      <h1 class="display" id="hero-title">Your campus.<br>Always in hand.</h1>
+      <h1 class="display" id="hero-title"><span class="hero-kicker">DCCP Portal · Mobile App</span>Your campus.<br>Always in hand.</h1>
+      <p class="lede">DCCP Hub is the official DCCP portal app for students of Data Center College of the Philippines of Baguio City, Inc. Grades, tuition, class schedule and enrollment, all in one Android app.</p>
 
       <div class="hero-cta" id="hero-cta">
         <a class="pill" href="https://github.com/dccp-developers/DCCPHub/releases/latest" data-apk>
@@ -209,6 +371,20 @@
     </div>
   </section>
 
+  <!-- DCCP portal app (crawlable copy) -->
+  <section class="section" id="dccp-portal" aria-labelledby="portal-title">
+    <div class="wrap seo-copy">
+      <h2 class="heading-lg" id="portal-title">The DCCP portal, <br>now on your phone.</h2>
+      <p class="lede">Looking for the DCCP portal? <strong>DCCP Hub</strong> is the official mobile app for the Data Center College of the Philippines student portal in Baguio City.</p>
+      <div class="seo-grid">
+        <article><h3>DCCP grades &amp; GWA</h3><p>See your grades, term GWA and Dean’s list standing, plus your full degree checklist with every attempt and retake.</p></article>
+        <article><h3>DCCP tuition &amp; balance</h3><p>Track your remaining balance, installment schedule and payment history, and open your Statement of Account as a PDF.</p></article>
+        <article><h3>DCCP schedule &amp; enrollment</h3><p>Check your class schedule and handle enrollment from your phone, without waiting in line at the registrar.</p></article>
+        <article><h3>Safe, official sign-in</h3><p>The app is locked to DCCP’s own campus server and supports Passkeys, so you only sign in to the real DCCP portal.</p></article>
+      </div>
+    </div>
+  </section>
+
   <!-- Download -->
   <section class="section" id="download">
     <div class="wrap">
@@ -253,6 +429,20 @@
       <noscript><p class="caption">Enable JavaScript to see the release list, or visit <a href="https://github.com/dccp-developers/DCCPHub/releases">GitHub Releases</a>.</p></noscript>
     </div>
   </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq">
+      <h2 class="heading-lg" id="faq-title">DCCP portal app, <br>answered.</h2>
+      <div class="faq-list">
+        <details><summary>Is there a DCCP portal mobile app?</summary><p>Yes. DCCP Hub is the official mobile app of the DCCP student portal for Data Center College of the Philippines of Baguio City, Inc. It is free and available for Android.</p></details>
+        <details><summary>How do I download the DCCP portal app?</summary><p>Open this page on your Android phone, tap Download APK and open the file when it finishes. The app is a signed APK published on GitHub Releases and updates automatically appear there whenever a new version is built.</p></details>
+        <details><summary>What can I do in the DCCP Hub app?</summary><p>Check your grades and term GWA, track your degree checklist and retakes, view your tuition balance and installment schedule, download your Statement of Account, see your class schedule, and handle enrollment, all from your phone.</p></details>
+        <details><summary>Is DCCP Hub the official DCCP app?</summary><p>Yes. DCCP Hub is the DCCP-branded build of KoAkademy Mobile, locked to DCCP’s own campus server so you only ever sign in to the real DCCP portal.</p></details>
+        <details><summary>How do I sign in to the DCCP Hub app?</summary><p>Sign in with your DCCP account. Passkeys are supported, so you can sign in with your fingerprint, face or screen lock instead of typing a password.</p></details>
+        <details><summary>Is DCCP Hub available on iPhone or the Play Store?</summary><p>DCCP Hub is currently distributed as an Android app (APK) from GitHub Releases. An iPhone version is not available yet.</p></details>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="footer">
@@ -266,6 +456,7 @@
       <h5>Support</h5>
       <a href="https://www.dccp.edu.ph" rel="noopener">Registrar &amp; IT Helpdesk</a>
       <a href="https://www.dccp.edu.ph" rel="noopener">DCCP website</a>
+      <a href="#faq">DCCP portal app FAQ</a>
     </div>
     <div class="footer-col">
       <h5>Downloads</h5>

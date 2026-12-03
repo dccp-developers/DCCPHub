@@ -1,0 +1,15 @@
+# DCCP Hub
+
+> DCCP Hub is the official DCCP portal mobile app (Android) for students of Data Center College of the Philippines of Baguio City, Inc. It is the DCCP-branded build of KoAkademy Mobile, locked to DCCP's campus server.
+
+## What it does
+- Grades, term GWA, Dean's list and degree checklist with retakes
+- Tuition balance, installment schedule, payment history and Statement of Account PDF
+- Class schedule and enrollment
+- Passkey sign-in
+
+## Links
+- [Landing page](https://dccp-developers.github.io/DCCPHub/): overview, screenshots and FAQ
+- [Download the latest APK](https://github.com/dccp-developers/DCCPHub/releases/latest)
+- [All releases](https://github.com/dccp-developers/DCCPHub/releases)
+- [DCCP website](https://www.dccp.edu.ph)

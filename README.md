@@ -18,6 +18,7 @@ It is the same KoAkademy Mobile app, locked to DCCP's own campus server and bran
 - [Signing the app](#signing-the-app)
 - [Server setup: App Links and Passkeys](#server-setup-app-links-and-passkeys)
 - [Manual builds](#manual-builds)
+- [Search visibility (SEO)](#search-visibility-seo)
 - [Troubleshooting](#troubleshooting)
 
 ---
@@ -197,6 +198,22 @@ Download the finished `.apk` and `.aab` from the **Releases** page.
 
 ---
 
+## Search visibility (SEO)
+
+The landing page at <https://dccp-developers.github.io/DCCPHub/> is optimized so students searching for "DCCP portal", "DCCP portal app" or "DCCP mobile app" find the app.
+
+- `site/index.html` has the title, description, canonical URL, Open Graph and Twitter cards, plus JSON-LD (`MobileApplication`, `CollegeOrUniversity`, `WebSite`, `FAQPage`) and a visible FAQ.
+- `site/sitemap.xml`, `site/robots.txt`, `site/site.webmanifest` and `site/llms.txt` are published with the page.
+- The Pages workflow re-deploys after every release build (and daily), stamping the latest app version and date into the structured data and sitemap.
+
+**One-time steps for the school or maintainers** (these need a Google/Bing account, so they cannot be automated):
+
+1. Add `https://dccp-developers.github.io/DCCPHub/` as a URL-prefix property in [Google Search Console](https://search.google.com/search-console) and verify it (paste the `google-site-verification` tag into the marked spot in `site/index.html`).
+2. Submit `https://dccp-developers.github.io/DCCPHub/sitemap.xml` and use **URL Inspection → Request indexing**. Repeat in [Bing Webmaster Tools](https://www.bing.com/webmasters).
+3. Link to the page from `www.dccp.edu.ph` and the DCCP social pages. Links from the school's own site are the strongest ranking signal for "DCCP portal".
+4. Optional: a custom domain such as `app.dccp.edu.ph` (GitHub Pages → Settings → Custom domain) lets `robots.txt` and the sitemap live at the domain root and builds the school's brand authority. Update the canonical URLs in `site/` if you do this.
+
+---
 ## Troubleshooting
 
 | Problem | Fix |

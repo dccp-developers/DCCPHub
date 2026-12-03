@@ -1,12 +1,19 @@
 name: Deploy Landing Page
 
 # Publishes the static site in /site to GitHub Pages.
-# Download links are resolved in the browser from the GitHub Releases API,
-# so new app releases appear on the page without redeploying.
+# Download links are resolved in the browser from the GitHub Releases API.
+# The deploy also stamps the latest release version into the SEO structured
+# data and the sitemap <lastmod>, so it re-runs automatically after every
+# release build (and daily as a safety net).
 on:
   push:
     branches: [main]
     paths: ["site/**", ".github/workflows/pages.yml"]
+  workflow_run:
+    workflows: ["Release School Branded App"]
+    types: [completed]
+  schedule:
+    - cron: "17 3 * * *"
   workflow_dispatch:
 
 permissions:
@@ -27,6 +34,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+
+      - name: Stamp latest release into SEO metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG=$(gh api "repos/${{ github.repository }}/releases/latest" --jq '.tag_name' 2>/dev/null || true)
+          VERSION="${TAG#v}"; VERSION="${VERSION#V}"
+          TODAY=$(date -u +%F)
+          sed -i -E "s#<lastmod>[^<]*</lastmod>#<lastmod>${TODAY}</lastmod>#" site/sitemap.xml
+          if [ -n "$VERSION" ]; then
+            sed -i -E "s#(\"softwareVersion\": \")[^\"]*(\")#\1${VERSION}\2#" site/index.html
+          fi
+          echo "Stamped version='${VERSION:-unchanged}' date=${TODAY}"
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
