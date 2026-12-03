@@ -1,4 +1,4 @@
-# Never commit release signing keystores or local build outputs
+# Never commit release signing keystores, Firebase configs, or local build outputs
 *.jks
 *.keystore
 *.p12
@@ -6,6 +6,8 @@
 *.apk
 *.aab
 *.idsig
+google-services.json
+*firebase-adminsdk*.json
 keystore.properties
 local.properties
 .DS_Store
