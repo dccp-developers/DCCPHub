@@ -211,7 +211,7 @@ The landing page at <https://hub.dccp.edu.ph/> is optimized so students searchin
 1. Add `https://hub.dccp.edu.ph/` as a property (a Domain property for `dccp.edu.ph` also works via DNS TXT) in [Google Search Console](https://search.google.com/search-console) and verify it (paste the `google-site-verification` tag into the marked spot in `site/index.html`).
 2. Submit `https://hub.dccp.edu.ph/sitemap.xml` and use **URL Inspection → Request indexing**. Repeat in [Bing Webmaster Tools](https://www.bing.com/webmasters).
 3. Link to the page from `www.dccp.edu.ph` and the DCCP social pages. Links from the school's own site are the strongest ranking signal for "DCCP portal".
-4. The site runs on the custom domain **hub.dccp.edu.ph** (site/CNAME), so obots.txt and the sitemap sit at the domain root. If the domain ever changes, update the canonical URLs in site/ and README.md.
+4. The site runs on the custom domain **hub.dccp.edu.ph** (`site/CNAME`), so `robots.txt` and the sitemap sit at the domain root. If the domain ever changes, update the canonical URLs in `site/` and this README.
 
 ---
 ## Troubleshooting
